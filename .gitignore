@@ -1,0 +1,24 @@
+# Generated on a PC by tools/make_weights.py and tools/make_reference.py (copy them to the Pi, do not commit)
+/weights.bin
+/fc.npz
+/labels.txt
+/ref_in.bin
+/ref_out.bin
+
+# Assembled on a PC from kernels/ by tools/build_kernels.py --write (copy them to the Pi, do not commit)
+/pack/*.code.bin
+
+# Inputs / outputs of runs
+/in.bin
+/out.bin
+/*.in.bin
+/*.out.bin
+
+# Build products of runtime/ (build on the machine that runs them: an x86 qrt_cli does not run on the Pi)
+*.o
+*.so
+/runtime/qrt_cli
+
+# Python
+__pycache__/
+*.pyc

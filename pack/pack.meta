@@ -1,0 +1,3492 @@
+# Kernel pack manifest for mnv2: kernel code hashes, uniform layouts and per-layer call records.
+# Generated file; do not edit by hand.
+kpack 1
+uniform_prefix qid nq
+kernel edge16-12f0c4d9
+version edge16
+source kernels/edge16-12f0c4d9.py
+build 144 56 56 1 1 0 24
+code 12f0c4d99b65bc5a.code.bin
+words 239
+sha256 12f0c4d99b65bc5a7ea48a41c118ac0371b7151e8bc74a2610215467356846e1
+param A ptr float32
+param B ptr float32
+param Ct ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel edge16-5a0d3a4e
+version edge16
+source kernels/edge16-5a0d3a4e.py
+build 64 14 14 1 1 0 384
+build 96 14 14 1 1 0 576
+build 192 14 14 1 1 0 64
+build 384 14 14 1 1 0 64
+build 576 14 14 1 1 0 96
+code 5a0d3a4ed60d62db.code.bin
+words 239
+sha256 5a0d3a4ed60d62db8a7e206a8699f2bcf8334cbdc5799a0eae441f937d99ecb3
+param A ptr float32
+param B ptr float32
+param Ct ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel edge16-e7ed86c4
+version edge16
+source kernels/edge16-e7ed86c4.py
+build 160 7 7 1 1 0 960
+build 960 7 7 1 1 0 160
+code e7ed86c430be9666.code.bin
+words 239
+sha256 e7ed86c430be96665ff3c412aeb3a37e2d6481be1ca82f57af1f28a1915c7d41
+param A ptr float32
+param B ptr float32
+param Ct ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel edge32-344dd31e
+version edge32
+source kernels/edge32-344dd31e.py
+build 576 7 7 1 1 0 160
+build 960 7 7 1 1 0 320
+code 344dd31efdf3acd9.code.bin
+words 303
+sha256 344dd31efdf3acd982e2d216558c2080231cc62907b0cce9755bf8fbffdf0bf3
+param A ptr float32
+param B ptr float32
+param Ct ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel edge32-a07acaef
+version edge32
+source kernels/edge32-a07acaef.py
+build 384 14 14 1 1 0 96
+code a07acaefa15e9dcc.code.bin
+words 303
+sha256 a07acaefa15e9dcc1d9fd92cd30cad2ea618ab1fcab197eb641ce4bb5f12eb4e
+param A ptr float32
+param B ptr float32
+param Ct ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel edge32-e7923570
+version edge32
+source kernels/edge32-e7923570.py
+build 96 56 56 1 1 0 24
+code e7923570e7ff5940.code.bin
+words 303
+sha256 e7923570e7ff59400219a452c70dcab53c5b071c5e327c19f102ff311251299f
+param A ptr float32
+param B ptr float32
+param Ct ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel edge32-f586fe01
+version edge32
+source kernels/edge32-f586fe01.py
+build 32 112 112 1 1 0 16
+code f586fe0198fe4683.code.bin
+words 303
+sha256 f586fe0198fe468310b744b6eb0625a57a30e8c19286279483573b163f6fd101
+param A ptr float32
+param B ptr float32
+param Ct ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel edge32_pp-8f36891f
+version edge32_pp
+source kernels/edge32_pp-8f36891f.py
+build 320 7 7 1 1 0 1280
+code 8f36891ff4531f2b.code.bin
+words 303
+sha256 8f36891ff4531f2bb5c1e5674a8848ad64532f3db2ff8dec0c07b4e03f142ba0
+param A ptr float32
+param B ptr float32
+param Ct ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel fc_oc16-dd4bc72f
+version fc_oc16
+source kernels/fc_oc16-dd4bc72f.py
+build -
+code dd4bc72feaedab69.code.bin
+words 166
+sha256 dd4bc72feaedab696952f299baf607e38d55331cf73b1f9d07013c7605bdbad0
+param x ptr float32
+param W ptr float32
+param Bias ptr float32
+param y ptr float32
+param K int
+param OC int
+param done ptr int32
+end
+kernel fz_pw_blk32__pzd_chw16-5b55e1bb
+version fz_pw_blk32__pzd_chw16
+source kernels/fz_pw_blk32__pzd_chw16-5b55e1bb.py
+build -
+code 5b55e1bb80e13477.code.bin
+words 1245
+sha256 5b55e1bb80e13477a00e216283ac83a874b1e6331a959755964a75f82a7d7508
+param stash ptr int32
+param a_A ptr float32
+param a_B ptr float32
+param a_Blk ptr float32
+param a_PT int
+param a_Q int
+param a_R int
+param a_alpha float
+param a_Bias ptr float32
+param a_S int
+param a_M int
+param a_done ptr int32
+param b_wt ptr float32
+param b_bias ptr float32
+param b_out ptr float32
+param b_C int
+param b_H_in int
+param b_W_in int
+param b_H_out int
+param b_W_out int
+param b_S int
+param b_cstep_in int
+param b_cstep_out int
+param done ptr int32
+end
+kernel fz_pw_blk32__pzd_chw16-894b6058
+version fz_pw_blk32__pzd_chw16
+source kernels/fz_pw_blk32__pzd_chw16-894b6058.py
+build -
+code 894b60587b2418a5.code.bin
+words 1255
+sha256 894b60587b2418a5717acfd806da485e49bb5049b3d65a2be3ac0326c0654467
+param stash ptr int32
+param a_A ptr float32
+param a_B ptr float32
+param a_Blk ptr float32
+param a_PT int
+param a_Q int
+param a_R int
+param a_alpha float
+param a_Bias ptr float32
+param a_S int
+param a_M int
+param a_done ptr int32
+param b_wt ptr float32
+param b_bias ptr float32
+param b_out ptr float32
+param b_C int
+param b_H_in int
+param b_W_in int
+param b_H_out int
+param b_W_out int
+param b_S int
+param b_cstep_in int
+param b_cstep_out int
+param done ptr int32
+end
+kernel fz_pw_blk32_pp__pzd_chw16-0fcc06bd
+version fz_pw_blk32_pp__pzd_chw16
+source kernels/fz_pw_blk32_pp__pzd_chw16-0fcc06bd.py
+build -
+code 0fcc06bd23c45731.code.bin
+words 1255
+sha256 0fcc06bd23c457314f554976d50d7ad4e02b3f7c5843a9391c7ca2148a8e6c87
+param stash ptr int32
+param a_A ptr float32
+param a_B ptr float32
+param a_Blk ptr float32
+param a_PT int
+param a_Q int
+param a_R int
+param a_alpha float
+param a_Bias ptr float32
+param a_S int
+param a_M int
+param a_done ptr int32
+param b_wt ptr float32
+param b_bias ptr float32
+param b_out ptr float32
+param b_C int
+param b_H_in int
+param b_W_in int
+param b_H_out int
+param b_W_out int
+param b_S int
+param b_cstep_in int
+param b_cstep_out int
+param done ptr int32
+end
+kernel fz_pw_blk32_pp__pzd_chw16-9ab2f54c
+version fz_pw_blk32_pp__pzd_chw16
+source kernels/fz_pw_blk32_pp__pzd_chw16-9ab2f54c.py
+build -
+code 9ab2f54c6c2abb20.code.bin
+words 1245
+sha256 9ab2f54c6c2abb20d9ff007ac926f40d8b552672cc6089bf8be5f3967aa0cee7
+param stash ptr int32
+param a_A ptr float32
+param a_B ptr float32
+param a_Blk ptr float32
+param a_PT int
+param a_Q int
+param a_R int
+param a_alpha float
+param a_Bias ptr float32
+param a_S int
+param a_M int
+param a_done ptr int32
+param b_wt ptr float32
+param b_bias ptr float32
+param b_out ptr float32
+param b_C int
+param b_H_in int
+param b_W_in int
+param b_H_out int
+param b_W_out int
+param b_S int
+param b_cstep_in int
+param b_cstep_out int
+param done ptr int32
+end
+kernel gap_avg-58911429
+version gap_avg
+source kernels/gap_avg-58911429.py
+build -
+code 5891142911c57494.code.bin
+words 141
+sha256 5891142911c5749493086fc979e2fa8cf203164c81c9fdb8956d9864cc1b8f1c
+param src ptr float32
+param dst ptr float32
+param C int
+param P int
+param cstride int
+param clip int
+param inv float
+param done ptr int32
+end
+kernel glue_copy-d354d01f
+version glue_copy
+source kernels/glue_copy-d354d01f.py
+build -
+code d354d01f9f298545.code.bin
+words 145
+sha256 d354d01f9f298545e6f6133cac48c18857b9def230644eeb980e821a40f589e6
+param src ptr float32
+param dst ptr float32
+param C int
+param P int
+param cstride int
+param clip int
+param done ptr int32
+end
+kernel glue_from_blk-b9af460b
+version glue_from_blk
+source kernels/glue_from_blk-b9af460b.py
+build -
+code b9af460b3b483bc6.code.bin
+words 167
+sha256 b9af460b3b483bc63366c335657726b31b2830fe698e646a895479d5bff73f1b
+param src ptr float32
+param dst ptr float32
+param C int
+param H int
+param W int
+param done ptr int32
+end
+kernel glue_to_blk-d57fb71c
+version glue_to_blk
+source kernels/glue_to_blk-d57fb71c.py
+build -
+code d57fb71ce895e49d.code.bin
+words 323
+sha256 d57fb71ce895e49dd14e23be62ef16e941e021aadb8539bf61ace9df2b066e1a
+param src ptr float32
+param dst ptr float32
+param C int
+param H int
+param W int
+param cstride int
+param clip int
+param done ptr int32
+end
+kernel glue_to_rec-32cc3b2b
+version glue_to_rec
+source kernels/glue_to_rec-32cc3b2b.py
+build -
+code 32cc3b2b018930cb.code.bin
+words 301
+sha256 32cc3b2b018930cb9966491cfb186e12c121822d8cd5c3efba56394b7f9142fa
+param src ptr float32
+param dst ptr float32
+param C int
+param H int
+param W int
+param cstride int
+param clip int
+param done ptr int32
+end
+kernel im2col_rec16-bbbe9b23
+version im2col_rec16
+source kernels/im2col_rec16-bbbe9b23.py
+build 3 224 224 3 2 1 32
+code bbbe9b237f177797.code.bin
+words 599
+sha256 bbbe9b237f177797c57d0c429d2729f42831d0e711be253c594c6531260998a6
+param A ptr float32
+param B ptr float32
+param Rec ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel im2col_tile16-b72f9ea8
+version im2col_tile16
+source kernels/im2col_tile16-b72f9ea8.py
+build 3 224 224 3 2 1 32
+code b72f9ea88c0382c2.code.bin
+words 568
+sha256 b72f9ea88c0382c23eb3d988b0c5c4685f0977a652f2202062027808802ec736
+param A ptr float32
+param B ptr float32
+param Ct ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_add32-3ea5b3bb
+version pw_add32
+source kernels/pw_add32-3ea5b3bb.py
+build 576 14 14 1 1 0 96
+code 3ea5b3bbde304b4a.code.bin
+words 455
+sha256 3ea5b3bbde304b4a0bbd2e92766e216b39268ec57684521b1ea663164d0ae560
+param A ptr float32
+param B ptr float32
+param Y ptr float32
+param P int
+param Q int
+param R int
+param Res ptr float32
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_add32-93bb0750
+version pw_add32
+source kernels/pw_add32-93bb0750.py
+build 192 28 28 1 1 0 32
+code 93bb07507387d78a.code.bin
+words 455
+sha256 93bb07507387d78aad688cca2d0d32036dc62976a4cc462d290a94b12fb48fe2
+param A ptr float32
+param B ptr float32
+param Y ptr float32
+param P int
+param Q int
+param R int
+param Res ptr float32
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_add32-9ae05596
+version pw_add32
+source kernels/pw_add32-9ae05596.py
+build 960 7 7 1 1 0 160
+code 9ae05596e928a720.code.bin
+words 455
+sha256 9ae05596e928a7206117ec8a47a88f9f5c590d65ccf4b25dff8ce6659ddec062
+param A ptr float32
+param B ptr float32
+param Y ptr float32
+param P int
+param Q int
+param R int
+param Res ptr float32
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_add32-c2cde008
+version pw_add32
+source kernels/pw_add32-c2cde008.py
+build 144 56 56 1 1 0 24
+code c2cde00846b97ff1.code.bin
+words 455
+sha256 c2cde00846b97ff160d401f088945dee79dd60eb1a3965b8702a354b127cef4a
+param A ptr float32
+param B ptr float32
+param Y ptr float32
+param P int
+param Q int
+param R int
+param Res ptr float32
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_add32-fd2c448a
+version pw_add32
+source kernels/pw_add32-fd2c448a.py
+build 384 14 14 1 1 0 64
+code fd2c448a809f5c3e.code.bin
+words 455
+sha256 fd2c448a809f5c3e1729fe289c4b98ce6043fa3cf79633b00275d8242cf33048
+param A ptr float32
+param B ptr float32
+param Y ptr float32
+param P int
+param Q int
+param R int
+param Res ptr float32
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_add32_pp-2df3b206
+version pw_add32_pp
+source kernels/pw_add32_pp-2df3b206.py
+build 960 7 7 1 1 0 160
+code 2df3b206c8110845.code.bin
+words 463
+sha256 2df3b206c81108456e62cc858a8895796bffd1f12f4114746584e71ef7925fe2
+param A ptr float32
+param B ptr float32
+param Y ptr float32
+param P int
+param Q int
+param R int
+param Res ptr float32
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_add32_pp-62174d17
+version pw_add32_pp
+source kernels/pw_add32_pp-62174d17.py
+build 576 14 14 1 1 0 96
+code 62174d17261dc517.code.bin
+words 463
+sha256 62174d17261dc517358bb8573d607a98d725ca033c3b0dae5343479a0f6e55ba
+param A ptr float32
+param B ptr float32
+param Y ptr float32
+param P int
+param Q int
+param R int
+param Res ptr float32
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_add32_pp-ae570222
+version pw_add32_pp
+source kernels/pw_add32_pp-ae570222.py
+build 384 14 14 1 1 0 64
+code ae570222eee2313a.code.bin
+words 463
+sha256 ae570222eee2313a1759eba8187e4955d3938993a04478fd70dc42866b4fcbf2
+param A ptr float32
+param B ptr float32
+param Y ptr float32
+param P int
+param Q int
+param R int
+param Res ptr float32
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_blk32-4b42a044
+version pw_blk32
+source kernels/pw_blk32-4b42a044.py
+build 160 7 7 1 1 0 960
+code 4b42a04422d88b0f.code.bin
+words 388
+sha256 4b42a04422d88b0f47f95dd828f34a9d01fc43ad7cb59340e2c22aff900989cc
+param A ptr float32
+param B ptr float32
+param Blk ptr float32
+param PT int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_blk32-93c6e252
+version pw_blk32
+source kernels/pw_blk32-93c6e252.py
+build 64 14 14 1 1 0 384
+build 96 14 14 1 1 0 576
+code 93c6e2525fd5e186.code.bin
+words 378
+sha256 93c6e2525fd5e186c93a69aad3cf8900429506aefa1c0fe24cfedfe18b82c9f5
+param A ptr float32
+param B ptr float32
+param Blk ptr float32
+param PT int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_blk32-b9a0e8d0
+version pw_blk32
+source kernels/pw_blk32-b9a0e8d0.py
+build 32 28 28 1 1 0 192
+code b9a0e8d0c87e21dd.code.bin
+words 377
+sha256 b9a0e8d0c87e21dd05e2239b9d61e6544fc6ecd5b2d103722d8ea1c8f2dfe9e9
+param A ptr float32
+param B ptr float32
+param Blk ptr float32
+param PT int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_blk32_pp-21631e2f
+version pw_blk32_pp
+source kernels/pw_blk32_pp-21631e2f.py
+build 64 14 14 1 1 0 384
+build 96 14 14 1 1 0 576
+code 21631e2f6bc51862.code.bin
+words 378
+sha256 21631e2f6bc51862b7d1247eb3c085dc64510ea35ab6c74a494a3069011f6779
+param A ptr float32
+param B ptr float32
+param Blk ptr float32
+param PT int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_blk32_pp-3baff957
+version pw_blk32_pp
+source kernels/pw_blk32_pp-3baff957.py
+build 160 7 7 1 1 0 960
+code 3baff957a68b754a.code.bin
+words 388
+sha256 3baff957a68b754a1c66b2f0b41239fdaede6b94bddc6be55b71dfbe27c51af1
+param A ptr float32
+param B ptr float32
+param Blk ptr float32
+param PT int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_rec16-51c02e28
+version pw_rec16
+source kernels/pw_rec16-51c02e28.py
+build 24 56 56 1 1 0 144
+code 51c02e28a66464d1.code.bin
+words 289
+sha256 51c02e28a66464d1120a5f8273e13874e9d80f003367d50de5bc589031160b91
+param A ptr float32
+param B ptr float32
+param Rec ptr float32
+param PT int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_rec32-c244b429
+version pw_rec32
+source kernels/pw_rec32-c244b429.py
+build 32 28 28 1 1 0 192
+code c244b429ff649125.code.bin
+words 389
+sha256 c244b429ff649125b0e67a5c9bfdf724602f86dc2e14ebfa4bb976aea6365d3a
+param A ptr float32
+param B ptr float32
+param Rec ptr float32
+param PT int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pw_rec32-d7ad6c4c
+version pw_rec32
+source kernels/pw_rec32-d7ad6c4c.py
+build 16 112 112 1 1 0 96
+code d7ad6c4cad68d064.code.bin
+words 389
+sha256 d7ad6c4cad68d0640e77b75cf89b90bdbcfe1b3e3bdc7f2dc780bc472017c4fd
+param A ptr float32
+param B ptr float32
+param Rec ptr float32
+param PT int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel pzb-b5947c48
+version pzb
+source kernels/pzb-b5947c48.py
+build -
+code b5947c48a4e36257.code.bin
+words 471
+sha256 b5947c48a4e362570e8aaba82330cc9636f2b95772ffe8df367c1894e36e0bdf
+param inp ptr float32
+param wt ptr float32
+param bias ptr float32
+param out ptr float32
+param C int
+param H_in int
+param W_in int
+param H_out int
+param W_out int
+param S int
+param cstep_in int
+param cstep_out int
+param done ptr int32
+end
+kernel pzc-04c4aa43
+version pzc
+source kernels/pzc-04c4aa43.py
+build -
+code 04c4aa43d7400fcc.code.bin
+words 330
+sha256 04c4aa43d7400fcc0b0e0bc99eeb3bb654abe3ea3687fe464e6df66bda23759f
+param inp ptr float32
+param wt ptr float32
+param bias ptr float32
+param out ptr float32
+param C int
+param H_in int
+param W_in int
+param H_out int
+param W_out int
+param S int
+param cstep_in int
+param cstep_out int
+param done ptr int32
+end
+kernel pzc_chw-a962ed40
+version pzc_chw
+source kernels/pzc_chw-a962ed40.py
+build -
+code a962ed40934cc72a.code.bin
+words 342
+sha256 a962ed40934cc72a4dd2cc2915ab7bc8a31678c83cf2bfd6ff395815f081a1a9
+param inp ptr float32
+param wt ptr float32
+param bias ptr float32
+param out ptr float32
+param C int
+param H_in int
+param W_in int
+param H_out int
+param W_out int
+param S int
+param cstep_in int
+param cstep_out int
+param done ptr int32
+end
+kernel pzd-255f984f
+version pzd
+source kernels/pzd-255f984f.py
+build -
+code 255f984f1c916a50.code.bin
+words 337
+sha256 255f984f1c916a5054cab21f35fb1adbd7b6fd281db67e718dd7aca00f26934c
+param inp ptr float32
+param wt ptr float32
+param bias ptr float32
+param out ptr float32
+param C int
+param H_in int
+param W_in int
+param H_out int
+param W_out int
+param S int
+param cstep_in int
+param cstep_out int
+param done ptr int32
+end
+kernel pzd_chw16-e05e605a
+version pzd_chw16
+source kernels/pzd_chw16-e05e605a.py
+build -
+code e05e605a0af18183.code.bin
+words 735
+sha256 e05e605a0af18183be30e6658bcd747ef6226d2c0a9bb3caa3e244a2e147175a
+param inp ptr float32
+param wt ptr float32
+param bias ptr float32
+param out ptr float32
+param C int
+param H_in int
+param W_in int
+param H_out int
+param W_out int
+param S int
+param cstep_in int
+param cstep_out int
+param done ptr int32
+end
+kernel pzs-c07b9fd1
+version pzs
+source kernels/pzs-c07b9fd1.py
+build -
+code c07b9fd183aa6e02.code.bin
+words 423
+sha256 c07b9fd183aa6e02fb953c53fba03d23c577002bdeb347b045af66ef4b688908
+param inp ptr float32
+param wt ptr float32
+param bias ptr float32
+param out ptr float32
+param C int
+param H_in int
+param W_in int
+param H_out int
+param W_out int
+param S int
+param cstep_in int
+param cstep_out int
+param done ptr int32
+end
+kernel recdw-50ae127e
+version recdw
+source kernels/recdw-50ae127e.py
+build -
+code 50ae127e6fdefe14.code.bin
+words 516
+sha256 50ae127e6fdefe145bcdb6a4673e8f30a030289ff1f919b40e608d6a80c25ae8
+param A ptr float32
+param B ptr float32
+param Bias ptr float32
+param wt ptr float32
+param out ptr float32
+param done ptr int32
+end
+kernel recdw-fe09ae76
+version recdw
+source kernels/recdw-fe09ae76.py
+build -
+code fe09ae760ca4ff15.code.bin
+words 516
+sha256 fe09ae760ca4ff15ad646f9043d97b59f895284808ed02479709b485fa6610d9
+param A ptr float32
+param B ptr float32
+param Bias ptr float32
+param wt ptr float32
+param out ptr float32
+param done ptr int32
+end
+kernel recdw1-33af1d02
+version recdw1
+source kernels/recdw1-33af1d02.py
+build -
+code 33af1d02e99689eb.code.bin
+words 648
+sha256 33af1d02e99689eb3008321529aef05512a0007e2a82eb929bd975855f6665f1
+param A ptr float32
+param B ptr float32
+param Bias ptr float32
+param wt ptr float32
+param out ptr float32
+param done ptr int32
+end
+kernel recdw1-fa69ac42
+version recdw1
+source kernels/recdw1-fa69ac42.py
+build -
+code fa69ac4246de67b7.code.bin
+words 648
+sha256 fa69ac4246de67b75c66112cef629b4c7663beb876197058affef181be21c146
+param A ptr float32
+param B ptr float32
+param Bias ptr float32
+param wt ptr float32
+param out ptr float32
+param done ptr int32
+end
+kernel tile16-12f0c4d9
+version tile16
+source kernels/tile16-12f0c4d9.py
+build 24 56 56 1 1 0 144
+code 12f0c4d99b65bc5a.code.bin
+words 239
+sha256 12f0c4d99b65bc5a7ea48a41c118ac0371b7151e8bc74a2610215467356846e1
+param A ptr float32
+param B ptr float32
+param Ct ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel tile16-322a65ab
+version tile16
+source kernels/tile16-322a65ab.py
+build 32 28 28 1 1 0 192
+build 144 28 28 1 1 0 32
+build 192 28 28 1 1 0 32
+code 322a65abbb40a9ef.code.bin
+words 239
+sha256 322a65abbb40a9ef1033af813a91ebb5307257bc046a708a80ab343c78214d3a
+param A ptr float32
+param B ptr float32
+param Ct ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+kernel tile16-4fa0858d
+version tile16
+source kernels/tile16-4fa0858d.py
+build 16 112 112 1 1 0 96
+code 4fa0858d12e0eb36.code.bin
+words 239
+sha256 4fa0858d12e0eb364074ba8efaee2a5e8115e8fe5458bea0c5ceb588adf2dd1d
+param A ptr float32
+param B ptr float32
+param Ct ptr float32
+param P int
+param Q int
+param R int
+param alpha float
+param Bias ptr float32
+param S int
+param M int
+param done ptr int32
+end
+drain
+code 772defd36edc77ce.code.bin
+words 17
+sha256 772defd36edc77cecacd32a07943fb0c73de3f92834f059ccbcc86fb11e553f5
+uniform sentinel_ptr
+sentinel int32 16 0x5eed0000 lane
+end
+call convclip_0
+kernel im2col_tile16-b72f9ea8
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 153292 in
+arg B ptr float32 864 in
+arg Ct ptr float32 401472 out
+arg P int 12544
+arg Q int 27
+arg R int 32
+arg alpha float 0x3f800000
+arg Bias ptr float32 32 in
+arg S int 1
+arg M int 1
+arg done ptr int32 192 done
+end
+call convdwclip_0
+kernel pzs-c07b9fd1
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 416214 in
+arg wt ptr float32 512 in
+arg bias ptr float32 32 in
+arg out ptr float32 401424 out
+arg C int 32
+arg H_in int 112
+arg W_in int 112
+arg H_out int 112
+arg W_out int 112
+arg S int 1
+arg cstep_in int 12996
+arg cstep_out int 12544
+arg done ptr int32 192 done
+end
+call conv_2
+kernel edge32-f586fe01
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 401472 in
+arg B ptr float32 576 in
+arg Ct ptr float32 200768 out
+arg P int 12544
+arg Q int 32
+arg R int 16
+arg alpha float 0x3f800000
+arg Bias ptr float32 16 in
+arg S int 1048576
+arg M int 1
+arg done ptr int32 192 done
+end
+call convclip_1
+kernel tile16-4fa0858d
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 200768 in
+arg B ptr float32 1536 in
+arg Ct ptr float32 1204288 out
+arg P int 12544
+arg Q int 16
+arg R int 96
+arg alpha float 0x3f800000
+arg Bias ptr float32 96 in
+arg S int 174763
+arg M int 6
+arg done ptr int32 192 done
+end
+call convdwclip_1
+kernel pzb-b5947c48
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 1247958 in
+arg wt ptr float32 1536 in
+arg bias ptr float32 96 in
+arg out ptr float32 301072 out
+arg C int 96
+arg H_in int 112
+arg W_in int 112
+arg H_out int 56
+arg W_out int 56
+arg S int 2
+arg cstep_in int 12996
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call conv_4
+kernel edge32-e7923570
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 301120 in
+arg B ptr float32 3136 in
+arg Ct ptr float32 100416 out
+arg P int 3136
+arg Q int 96
+arg R int 32
+arg alpha float 0x3f800000
+arg Bias ptr float32 32 in
+arg S int 524288
+arg M int 2
+arg done ptr int32 192 done
+end
+call convclip_2
+kernel tile16-12f0c4d9
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 3456 in
+arg Ct ptr float32 451648 out
+arg P int 3136
+arg Q int 24
+arg R int 144
+arg alpha float 0x3f800000
+arg Bias ptr float32 144 in
+arg S int 116509
+arg M int 9
+arg done ptr int32 192 done
+end
+call convdwclip_2
+kernel pzs-c07b9fd1
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 484590 in
+arg wt ptr float32 2304 in
+arg bias ptr float32 144 in
+arg out ptr float32 451600 out
+arg C int 144
+arg H_in int 56
+arg W_in int 56
+arg H_out int 56
+arg W_out int 56
+arg S int 1
+arg cstep_in int 3364
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call conv_6
+kernel edge16-12f0c4d9
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 451648 in
+arg B ptr float32 4672 in
+arg Ct ptr float32 100416 out
+arg P int 3136
+arg Q int 144
+arg R int 32
+arg alpha float 0x3f800000
+arg Bias ptr float32 32 in
+arg S int 524288
+arg M int 2
+arg done ptr int32 192 done
+end
+call convclip_3
+kernel tile16-12f0c4d9
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 3456 in
+arg Ct ptr float32 451648 out
+arg P int 3136
+arg Q int 24
+arg R int 144
+arg alpha float 0x3f800000
+arg Bias ptr float32 144 in
+arg S int 116509
+arg M int 9
+arg done ptr int32 192 done
+end
+call convdwclip_3
+kernel pzb-b5947c48
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 484590 in
+arg wt ptr float32 2304 in
+arg bias ptr float32 144 in
+arg out ptr float32 112912 out
+arg C int 144
+arg H_in int 56
+arg W_in int 56
+arg H_out int 28
+arg W_out int 28
+arg S int 2
+arg cstep_in int 3364
+arg cstep_out int 784
+arg done ptr int32 192 done
+end
+call conv_8
+kernel tile16-322a65ab
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 112960 in
+arg B ptr float32 4608 in
+arg Ct ptr float32 25152 out
+arg P int 784
+arg Q int 144
+arg R int 32
+arg alpha float 0x3f800000
+arg Bias ptr float32 32 in
+arg S int 524288
+arg M int 2
+arg done ptr int32 192 done
+end
+call convclip_4
+kernel tile16-322a65ab
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 25152 in
+arg B ptr float32 6144 in
+arg Ct ptr float32 150592 out
+arg P int 784
+arg Q int 32
+arg R int 192
+arg alpha float 0x3f800000
+arg Bias ptr float32 192 in
+arg S int 87382
+arg M int 12
+arg done ptr int32 192 done
+end
+call convdwclip_4
+kernel pzs-c07b9fd1
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 172890 in
+arg wt ptr float32 3072 in
+arg bias ptr float32 192 in
+arg out ptr float32 150544 out
+arg C int 192
+arg H_in int 28
+arg W_in int 28
+arg H_out int 28
+arg W_out int 28
+arg S int 1
+arg cstep_in int 900
+arg cstep_out int 784
+arg done ptr int32 192 done
+end
+call conv_10
+kernel tile16-322a65ab
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 150592 in
+arg B ptr float32 6144 in
+arg Ct ptr float32 25152 out
+arg P int 784
+arg Q int 192
+arg R int 32
+arg alpha float 0x3f800000
+arg Bias ptr float32 32 in
+arg S int 524288
+arg M int 2
+arg done ptr int32 192 done
+end
+call convclip_5
+kernel tile16-322a65ab
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 25152 in
+arg B ptr float32 6144 in
+arg Ct ptr float32 150592 out
+arg P int 784
+arg Q int 32
+arg R int 192
+arg alpha float 0x3f800000
+arg Bias ptr float32 192 in
+arg S int 87382
+arg M int 12
+arg done ptr int32 192 done
+end
+call convdwclip_5
+kernel pzs-c07b9fd1
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 172890 in
+arg wt ptr float32 3072 in
+arg bias ptr float32 192 in
+arg out ptr float32 150544 out
+arg C int 192
+arg H_in int 28
+arg W_in int 28
+arg H_out int 28
+arg W_out int 28
+arg S int 1
+arg cstep_in int 900
+arg cstep_out int 784
+arg done ptr int32 192 done
+end
+call conv_12
+kernel tile16-322a65ab
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 150592 in
+arg B ptr float32 6144 in
+arg Ct ptr float32 25152 out
+arg P int 784
+arg Q int 192
+arg R int 32
+arg alpha float 0x3f800000
+arg Bias ptr float32 32 in
+arg S int 524288
+arg M int 2
+arg done ptr int32 192 done
+end
+call convclip_6
+kernel tile16-322a65ab
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 25152 in
+arg B ptr float32 6144 in
+arg Ct ptr float32 150592 out
+arg P int 784
+arg Q int 32
+arg R int 192
+arg alpha float 0x3f800000
+arg Bias ptr float32 192 in
+arg S int 87382
+arg M int 12
+arg done ptr int32 192 done
+end
+call convdwclip_6
+kernel pzc-04c4aa43
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 173280 in
+arg wt ptr float32 1920 in
+arg bias ptr float32 192 in
+arg out ptr float32 37648 out
+arg C int 192
+arg H_in int 28
+arg W_in int 28
+arg H_out int 14
+arg W_out int 14
+arg S int 2
+arg cstep_in int 14400
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call conv_14
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 37696 in
+arg B ptr float32 12352 in
+arg Ct ptr float32 13376 out
+arg P int 208
+arg Q int 192
+arg R int 64
+arg alpha float 0x3f800000
+arg Bias ptr float32 64 in
+arg S int 262144
+arg M int 4
+arg done ptr int32 192 done
+end
+call convclip_7
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 12608 in
+arg B ptr float32 24640 in
+arg Ct ptr float32 79936 out
+arg P int 208
+arg Q int 64
+arg R int 384
+arg alpha float 0x3f800000
+arg Bias ptr float32 384 in
+arg S int 43691
+arg M int 24
+arg done ptr int32 192 done
+end
+call convdwclip_7
+kernel pzd-255f984f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 98560 in
+arg wt ptr float32 3840 in
+arg bias ptr float32 384 in
+arg out ptr float32 75280 out
+arg C int 384
+arg H_in int 14
+arg W_in int 14
+arg H_out int 14
+arg W_out int 14
+arg S int 1
+arg cstep_in int 4096
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call conv_16
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 24640 in
+arg Ct ptr float32 13376 out
+arg P int 208
+arg Q int 384
+arg R int 64
+arg alpha float 0x3f800000
+arg Bias ptr float32 64 in
+arg S int 262144
+arg M int 4
+arg done ptr int32 192 done
+end
+call convclip_8
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 12608 in
+arg B ptr float32 24640 in
+arg Ct ptr float32 79936 out
+arg P int 208
+arg Q int 64
+arg R int 384
+arg alpha float 0x3f800000
+arg Bias ptr float32 384 in
+arg S int 43691
+arg M int 24
+arg done ptr int32 192 done
+end
+call convdwclip_8
+kernel pzd-255f984f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 98560 in
+arg wt ptr float32 3840 in
+arg bias ptr float32 384 in
+arg out ptr float32 75280 out
+arg C int 384
+arg H_in int 14
+arg W_in int 14
+arg H_out int 14
+arg W_out int 14
+arg S int 1
+arg cstep_in int 4096
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call conv_18
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 24640 in
+arg Ct ptr float32 13376 out
+arg P int 208
+arg Q int 384
+arg R int 64
+arg alpha float 0x3f800000
+arg Bias ptr float32 64 in
+arg S int 262144
+arg M int 4
+arg done ptr int32 192 done
+end
+call convclip_9
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 12608 in
+arg B ptr float32 24640 in
+arg Ct ptr float32 79936 out
+arg P int 208
+arg Q int 64
+arg R int 384
+arg alpha float 0x3f800000
+arg Bias ptr float32 384 in
+arg S int 43691
+arg M int 24
+arg done ptr int32 192 done
+end
+call convdwclip_9
+kernel pzd-255f984f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 98560 in
+arg wt ptr float32 3840 in
+arg bias ptr float32 384 in
+arg out ptr float32 75280 out
+arg C int 384
+arg H_in int 14
+arg W_in int 14
+arg H_out int 14
+arg W_out int 14
+arg S int 1
+arg cstep_in int 4096
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call conv_20
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 24640 in
+arg Ct ptr float32 13376 out
+arg P int 208
+arg Q int 384
+arg R int 64
+arg alpha float 0x3f800000
+arg Bias ptr float32 64 in
+arg S int 262144
+arg M int 4
+arg done ptr int32 192 done
+end
+call convclip_10
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 12608 in
+arg B ptr float32 24640 in
+arg Ct ptr float32 79936 out
+arg P int 208
+arg Q int 64
+arg R int 384
+arg alpha float 0x3f800000
+arg Bias ptr float32 384 in
+arg S int 43691
+arg M int 24
+arg done ptr int32 192 done
+end
+call convdwclip_10
+kernel pzd-255f984f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 98560 in
+arg wt ptr float32 3840 in
+arg bias ptr float32 384 in
+arg out ptr float32 75280 out
+arg C int 384
+arg H_in int 14
+arg W_in int 14
+arg H_out int 14
+arg W_out int 14
+arg S int 1
+arg cstep_in int 4096
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call conv_22
+kernel edge32-a07acaef
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 36928 in
+arg Ct ptr float32 20032 out
+arg P int 208
+arg Q int 384
+arg R int 96
+arg alpha float 0x3f800000
+arg Bias ptr float32 96 in
+arg S int 174763
+arg M int 6
+arg done ptr int32 192 done
+end
+call convclip_11
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 18880 in
+arg B ptr float32 55360 in
+arg Ct ptr float32 119872 out
+arg P int 208
+arg Q int 96
+arg R int 576
+arg alpha float 0x3f800000
+arg Bias ptr float32 576 in
+arg S int 29128
+arg M int 36
+arg done ptr int32 192 done
+end
+call convdwclip_11
+kernel pzd-255f984f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 147712 in
+arg wt ptr float32 5760 in
+arg bias ptr float32 576 in
+arg out ptr float32 112912 out
+arg C int 576
+arg H_in int 14
+arg W_in int 14
+arg H_out int 14
+arg W_out int 14
+arg S int 1
+arg cstep_in int 4096
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call conv_24
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 112960 in
+arg B ptr float32 55360 in
+arg Ct ptr float32 20032 out
+arg P int 208
+arg Q int 576
+arg R int 96
+arg alpha float 0x3f800000
+arg Bias ptr float32 96 in
+arg S int 174763
+arg M int 6
+arg done ptr int32 192 done
+end
+call convclip_12
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 18880 in
+arg B ptr float32 55360 in
+arg Ct ptr float32 119872 out
+arg P int 208
+arg Q int 96
+arg R int 576
+arg alpha float 0x3f800000
+arg Bias ptr float32 576 in
+arg S int 29128
+arg M int 36
+arg done ptr int32 192 done
+end
+call convdwclip_12
+kernel pzd-255f984f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 147712 in
+arg wt ptr float32 5760 in
+arg bias ptr float32 576 in
+arg out ptr float32 112912 out
+arg C int 576
+arg H_in int 14
+arg W_in int 14
+arg H_out int 14
+arg W_out int 14
+arg S int 1
+arg cstep_in int 4096
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call conv_26
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 112960 in
+arg B ptr float32 55360 in
+arg Ct ptr float32 20032 out
+arg P int 208
+arg Q int 576
+arg R int 96
+arg alpha float 0x3f800000
+arg Bias ptr float32 96 in
+arg S int 174763
+arg M int 6
+arg done ptr int32 192 done
+end
+call convclip_13
+kernel edge16-5a0d3a4e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 18880 in
+arg B ptr float32 55360 in
+arg Ct ptr float32 119872 out
+arg P int 208
+arg Q int 96
+arg R int 576
+arg alpha float 0x3f800000
+arg Bias ptr float32 576 in
+arg S int 29128
+arg M int 36
+arg done ptr int32 192 done
+end
+call convdwclip_13
+kernel pzc-04c4aa43
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 147712 in
+arg wt ptr float32 5760 in
+arg bias ptr float32 576 in
+arg out ptr float32 28240 out
+arg C int 576
+arg H_in int 14
+arg W_in int 14
+arg H_out int 7
+arg W_out int 7
+arg S int 2
+arg cstep_in int 4096
+arg cstep_out int 784
+arg done ptr int32 192 done
+end
+call conv_28
+kernel edge32-344dd31e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 28288 in
+arg B ptr float32 92224 in
+arg Ct ptr float32 10304 out
+arg P int 64
+arg Q int 576
+arg R int 160
+arg alpha float 0x3f800000
+arg Bias ptr float32 160 in
+arg S int 104858
+arg M int 10
+arg done ptr int32 192 done
+end
+call convclip_14
+kernel edge16-e7ed86c4
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 7904 in
+arg B ptr float32 153664 in
+arg Ct ptr float32 61504 out
+arg P int 64
+arg Q int 160
+arg R int 960
+arg alpha float 0x3f800000
+arg Bias ptr float32 960 in
+arg S int 17477
+arg M int 60
+arg done ptr int32 192 done
+end
+call convdwclip_14
+kernel pzd-255f984f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 77904 in
+arg wt ptr float32 9600 in
+arg bias ptr float32 960 in
+arg out ptr float32 47056 out
+arg C int 960
+arg H_in int 7
+arg W_in int 7
+arg H_out int 7
+arg W_out int 7
+arg S int 1
+arg cstep_in int 1296
+arg cstep_out int 784
+arg done ptr int32 192 done
+end
+call conv_30
+kernel edge16-e7ed86c4
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 47104 in
+arg B ptr float32 153664 in
+arg Ct ptr float32 10304 out
+arg P int 64
+arg Q int 960
+arg R int 160
+arg alpha float 0x3f800000
+arg Bias ptr float32 160 in
+arg S int 104858
+arg M int 10
+arg done ptr int32 192 done
+end
+call convclip_15
+kernel edge16-e7ed86c4
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 7904 in
+arg B ptr float32 153664 in
+arg Ct ptr float32 61504 out
+arg P int 64
+arg Q int 160
+arg R int 960
+arg alpha float 0x3f800000
+arg Bias ptr float32 960 in
+arg S int 17477
+arg M int 60
+arg done ptr int32 192 done
+end
+call convdwclip_15
+kernel pzd-255f984f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 77904 in
+arg wt ptr float32 9600 in
+arg bias ptr float32 960 in
+arg out ptr float32 47056 out
+arg C int 960
+arg H_in int 7
+arg W_in int 7
+arg H_out int 7
+arg W_out int 7
+arg S int 1
+arg cstep_in int 1296
+arg cstep_out int 784
+arg done ptr int32 192 done
+end
+call conv_32
+kernel edge16-e7ed86c4
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 47104 in
+arg B ptr float32 153664 in
+arg Ct ptr float32 10304 out
+arg P int 64
+arg Q int 960
+arg R int 160
+arg alpha float 0x3f800000
+arg Bias ptr float32 160 in
+arg S int 104858
+arg M int 10
+arg done ptr int32 192 done
+end
+call convclip_16
+kernel edge16-e7ed86c4
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 7904 in
+arg B ptr float32 153664 in
+arg Ct ptr float32 61504 out
+arg P int 64
+arg Q int 160
+arg R int 960
+arg alpha float 0x3f800000
+arg Bias ptr float32 960 in
+arg S int 17477
+arg M int 60
+arg done ptr int32 192 done
+end
+call convdwclip_16
+kernel pzd-255f984f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 77904 in
+arg wt ptr float32 9600 in
+arg bias ptr float32 960 in
+arg out ptr float32 47056 out
+arg C int 960
+arg H_in int 7
+arg W_in int 7
+arg H_out int 7
+arg W_out int 7
+arg S int 1
+arg cstep_in int 1296
+arg cstep_out int 784
+arg done ptr int32 192 done
+end
+call conv_34
+kernel edge32-344dd31e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 47104 in
+arg B ptr float32 307264 in
+arg Ct ptr float32 20544 out
+arg P int 64
+arg Q int 960
+arg R int 320
+arg alpha float 0x3f800000
+arg Bias ptr float32 320 in
+arg S int 52429
+arg M int 20
+arg done ptr int32 192 done
+end
+call convclip_17
+kernel edge32_pp-8f36891f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 20544 in
+arg B ptr float32 409664 in
+arg Ct ptr float32 81984 out
+arg P int 64
+arg Q int 320
+arg R int 1280
+arg alpha float 0x3f800000
+arg Bias ptr float32 1280 in
+arg S int 13108
+arg M int 80
+arg done ptr int32 192 done
+end
+call glue_to_rec__convclip_0__A
+kernel glue_to_rec-32cc3b2b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 150528 in
+arg dst ptr float32 153228 out
+arg C int 3
+arg H int 224
+arg W int 224
+arg cstride int 50176
+arg clip int 0
+arg done ptr int32 192 done
+end
+call glue_to_rec__convdwclip_0__inp
+kernel glue_to_rec-32cc3b2b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 401408 in
+arg dst ptr float32 415872 out
+arg C int 32
+arg H int 112
+arg W int 112
+arg cstride int 12544
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_to_rec__convdwclip_1__inp
+kernel glue_to_rec-32cc3b2b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 1204224 in
+arg dst ptr float32 1247616 out
+arg C int 96
+arg H int 112
+arg W int 112
+arg cstride int 12544
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_to_rec__convdwclip_2__inp
+kernel glue_to_rec-32cc3b2b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 451584 in
+arg dst ptr float32 484416 out
+arg C int 144
+arg H int 56
+arg W int 56
+arg cstride int 3136
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_to_rec__convdwclip_3__inp
+kernel glue_to_rec-32cc3b2b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 451584 in
+arg dst ptr float32 484416 out
+arg C int 144
+arg H int 56
+arg W int 56
+arg cstride int 3136
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_to_rec__convdwclip_4__inp
+kernel glue_to_rec-32cc3b2b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 150528 in
+arg dst ptr float32 172800 out
+arg C int 192
+arg H int 28
+arg W int 28
+arg cstride int 784
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_to_rec__convdwclip_5__inp
+kernel glue_to_rec-32cc3b2b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 150528 in
+arg dst ptr float32 172800 out
+arg C int 192
+arg H int 28
+arg W int 28
+arg cstride int 784
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_to_blk__convdwclip_6__inp
+kernel glue_to_blk-d57fb71c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 150528 in
+arg dst ptr float32 172800 out
+arg C int 192
+arg H int 28
+arg W int 28
+arg cstride int 784
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_from_blk__convdwclip_6__y
+kernel glue_from_blk-b9af460b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 37632 in
+arg dst ptr float32 37632 out
+arg C int 192
+arg H int 14
+arg W int 14
+arg done ptr int32 192 done
+end
+call glue_copy__conv_14__Ct__copy
+kernel glue_copy-d354d01f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 13300 in
+arg dst ptr float32 12544 out
+arg C int 64
+arg P int 196
+arg cstride int 208
+arg clip int 0
+arg done ptr int32 192 done
+end
+call glue_to_blk__convdwclip_7__inp
+kernel glue_to_blk-d57fb71c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 79860 in
+arg dst ptr float32 98304 out
+arg C int 384
+arg H int 14
+arg W int 14
+arg cstride int 208
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_from_blk__convdwclip_7__y
+kernel glue_from_blk-b9af460b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 75264 in
+arg dst ptr float32 75264 out
+arg C int 384
+arg H int 14
+arg W int 14
+arg done ptr int32 192 done
+end
+call glue_to_blk__convdwclip_8__inp
+kernel glue_to_blk-d57fb71c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 79860 in
+arg dst ptr float32 98304 out
+arg C int 384
+arg H int 14
+arg W int 14
+arg cstride int 208
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_from_blk__convdwclip_8__y
+kernel glue_from_blk-b9af460b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 75264 in
+arg dst ptr float32 75264 out
+arg C int 384
+arg H int 14
+arg W int 14
+arg done ptr int32 192 done
+end
+call glue_to_blk__convdwclip_9__inp
+kernel glue_to_blk-d57fb71c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 79860 in
+arg dst ptr float32 98304 out
+arg C int 384
+arg H int 14
+arg W int 14
+arg cstride int 208
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_from_blk__convdwclip_9__y
+kernel glue_from_blk-b9af460b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 75264 in
+arg dst ptr float32 75264 out
+arg C int 384
+arg H int 14
+arg W int 14
+arg done ptr int32 192 done
+end
+call glue_to_blk__convdwclip_10__inp
+kernel glue_to_blk-d57fb71c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 79860 in
+arg dst ptr float32 98304 out
+arg C int 384
+arg H int 14
+arg W int 14
+arg cstride int 208
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_from_blk__convdwclip_10__y
+kernel glue_from_blk-b9af460b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 75264 in
+arg dst ptr float32 75264 out
+arg C int 384
+arg H int 14
+arg W int 14
+arg done ptr int32 192 done
+end
+call glue_copy__conv_22__Ct__copy
+kernel glue_copy-d354d01f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 19956 in
+arg dst ptr float32 18816 out
+arg C int 96
+arg P int 196
+arg cstride int 208
+arg clip int 0
+arg done ptr int32 192 done
+end
+call glue_to_blk__convdwclip_11__inp
+kernel glue_to_blk-d57fb71c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 119796 in
+arg dst ptr float32 147456 out
+arg C int 576
+arg H int 14
+arg W int 14
+arg cstride int 208
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_from_blk__convdwclip_11__y
+kernel glue_from_blk-b9af460b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 112896 in
+arg dst ptr float32 112896 out
+arg C int 576
+arg H int 14
+arg W int 14
+arg done ptr int32 192 done
+end
+call glue_to_blk__convdwclip_12__inp
+kernel glue_to_blk-d57fb71c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 119796 in
+arg dst ptr float32 147456 out
+arg C int 576
+arg H int 14
+arg W int 14
+arg cstride int 208
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_from_blk__convdwclip_12__y
+kernel glue_from_blk-b9af460b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 112896 in
+arg dst ptr float32 112896 out
+arg C int 576
+arg H int 14
+arg W int 14
+arg done ptr int32 192 done
+end
+call glue_to_blk__convdwclip_13__inp
+kernel glue_to_blk-d57fb71c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 119796 in
+arg dst ptr float32 147456 out
+arg C int 576
+arg H int 14
+arg W int 14
+arg cstride int 208
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_from_blk__convdwclip_13__y
+kernel glue_from_blk-b9af460b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 28224 in
+arg dst ptr float32 28224 out
+arg C int 576
+arg H int 7
+arg W int 7
+arg done ptr int32 192 done
+end
+call glue_copy__conv_28__Ct__copy
+kernel glue_copy-d354d01f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 10225 in
+arg dst ptr float32 7840 out
+arg C int 160
+arg P int 49
+arg cstride int 64
+arg clip int 0
+arg done ptr int32 192 done
+end
+call glue_to_blk__convdwclip_14__inp
+kernel glue_to_blk-d57fb71c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 61425 in
+arg dst ptr float32 77760 out
+arg C int 960
+arg H int 7
+arg W int 7
+arg cstride int 64
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_from_blk__convdwclip_14__y
+kernel glue_from_blk-b9af460b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 47040 in
+arg dst ptr float32 47040 out
+arg C int 960
+arg H int 7
+arg W int 7
+arg done ptr int32 192 done
+end
+call glue_to_blk__convdwclip_15__inp
+kernel glue_to_blk-d57fb71c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 61425 in
+arg dst ptr float32 77760 out
+arg C int 960
+arg H int 7
+arg W int 7
+arg cstride int 64
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_from_blk__convdwclip_15__y
+kernel glue_from_blk-b9af460b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 47040 in
+arg dst ptr float32 47040 out
+arg C int 960
+arg H int 7
+arg W int 7
+arg done ptr int32 192 done
+end
+call glue_to_blk__convdwclip_16__inp
+kernel glue_to_blk-d57fb71c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 61425 in
+arg dst ptr float32 77760 out
+arg C int 960
+arg H int 7
+arg W int 7
+arg cstride int 64
+arg clip int 1
+arg done ptr int32 192 done
+end
+call glue_from_blk__convdwclip_16__y
+kernel glue_from_blk-b9af460b
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 47040 in
+arg dst ptr float32 47040 out
+arg C int 960
+arg H int 7
+arg W int 7
+arg done ptr int32 192 done
+end
+call glue_copy__out
+kernel glue_copy-d354d01f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 81905 in
+arg dst ptr float32 62720 out
+arg C int 1280
+arg P int 49
+arg cstride int 64
+arg clip int 1
+arg done ptr int32 192 done
+end
+call convclip_6__blk
+kernel pw_blk32-b9a0e8d0
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 25152 in
+arg B ptr float32 6208 in
+arg Blk ptr float32 172864 out
+arg PT int 896
+arg Q int 32
+arg R int 192
+arg alpha float 0x3f800000
+arg Bias ptr float32 192 in
+arg S int 87382
+arg M int 12
+arg done ptr int32 192 done
+end
+call convclip_7__blk
+kernel pw_blk32_pp-21631e2f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 13376 in
+arg B ptr float32 24640 in
+arg Blk ptr float32 98368 out
+arg PT int 224
+arg Q int 64
+arg R int 384
+arg alpha float 0x3f800000
+arg Bias ptr float32 384 in
+arg S int 43691
+arg M int 24
+arg done ptr int32 192 done
+end
+call convclip_8__blk
+kernel pw_blk32-93c6e252
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 12608 in
+arg B ptr float32 24640 in
+arg Blk ptr float32 98368 out
+arg PT int 224
+arg Q int 64
+arg R int 384
+arg alpha float 0x3f800000
+arg Bias ptr float32 384 in
+arg S int 43691
+arg M int 24
+arg done ptr int32 192 done
+end
+call convclip_9__blk
+kernel pw_blk32-93c6e252
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 12608 in
+arg B ptr float32 24640 in
+arg Blk ptr float32 98368 out
+arg PT int 224
+arg Q int 64
+arg R int 384
+arg alpha float 0x3f800000
+arg Bias ptr float32 384 in
+arg S int 43691
+arg M int 24
+arg done ptr int32 192 done
+end
+call convclip_10__blk
+kernel pw_blk32-93c6e252
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 12608 in
+arg B ptr float32 24640 in
+arg Blk ptr float32 98368 out
+arg PT int 224
+arg Q int 64
+arg R int 384
+arg alpha float 0x3f800000
+arg Bias ptr float32 384 in
+arg S int 43691
+arg M int 24
+arg done ptr int32 192 done
+end
+call convclip_11__blk
+kernel pw_blk32_pp-21631e2f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 20032 in
+arg B ptr float32 55360 in
+arg Blk ptr float32 147520 out
+arg PT int 224
+arg Q int 96
+arg R int 576
+arg alpha float 0x3f800000
+arg Bias ptr float32 576 in
+arg S int 29128
+arg M int 36
+arg done ptr int32 192 done
+end
+call convclip_12__blk
+kernel pw_blk32-93c6e252
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 18880 in
+arg B ptr float32 55360 in
+arg Blk ptr float32 147520 out
+arg PT int 224
+arg Q int 96
+arg R int 576
+arg alpha float 0x3f800000
+arg Bias ptr float32 576 in
+arg S int 29128
+arg M int 36
+arg done ptr int32 192 done
+end
+call convclip_13__blk
+kernel pw_blk32-93c6e252
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 18880 in
+arg B ptr float32 55360 in
+arg Blk ptr float32 147520 out
+arg PT int 224
+arg Q int 96
+arg R int 576
+arg alpha float 0x3f800000
+arg Bias ptr float32 576 in
+arg S int 29128
+arg M int 36
+arg done ptr int32 192 done
+end
+call convclip_14__blk
+kernel pw_blk32_pp-3baff957
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 10304 in
+arg B ptr float32 153664 in
+arg Blk ptr float32 77824 out
+arg PT int 64
+arg Q int 160
+arg R int 960
+arg alpha float 0x3f800000
+arg Bias ptr float32 960 in
+arg S int 17477
+arg M int 60
+arg done ptr int32 192 done
+end
+call convclip_15__blk
+kernel pw_blk32-4b42a044
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 7904 in
+arg B ptr float32 153664 in
+arg Blk ptr float32 77824 out
+arg PT int 64
+arg Q int 160
+arg R int 960
+arg alpha float 0x3f800000
+arg Bias ptr float32 960 in
+arg S int 17477
+arg M int 60
+arg done ptr int32 192 done
+end
+call convclip_16__blk
+kernel pw_blk32-4b42a044
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 7904 in
+arg B ptr float32 153664 in
+arg Blk ptr float32 77824 out
+arg PT int 64
+arg Q int 160
+arg R int 960
+arg alpha float 0x3f800000
+arg Bias ptr float32 960 in
+arg S int 17477
+arg M int 60
+arg done ptr int32 192 done
+end
+call convdwclip_6__chw
+kernel pzc_chw-a962ed40
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 173280 in
+arg wt ptr float32 1920 in
+arg bias ptr float32 192 in
+arg out ptr float32 37648 out
+arg C int 192
+arg H_in int 28
+arg W_in int 28
+arg H_out int 14
+arg W_out int 14
+arg S int 2
+arg cstep_in int 14400
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call convdwclip_7__chw
+kernel pzd_chw16-e05e605a
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 98560 in
+arg wt ptr float32 3840 in
+arg bias ptr float32 384 in
+arg out ptr float32 75280 out
+arg C int 384
+arg H_in int 14
+arg W_in int 14
+arg H_out int 14
+arg W_out int 14
+arg S int 1
+arg cstep_in int 4096
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call convdwclip_8__chw
+kernel pzd_chw16-e05e605a
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 98560 in
+arg wt ptr float32 3840 in
+arg bias ptr float32 384 in
+arg out ptr float32 75280 out
+arg C int 384
+arg H_in int 14
+arg W_in int 14
+arg H_out int 14
+arg W_out int 14
+arg S int 1
+arg cstep_in int 4096
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call convdwclip_9__chw
+kernel pzd_chw16-e05e605a
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 98560 in
+arg wt ptr float32 3840 in
+arg bias ptr float32 384 in
+arg out ptr float32 75280 out
+arg C int 384
+arg H_in int 14
+arg W_in int 14
+arg H_out int 14
+arg W_out int 14
+arg S int 1
+arg cstep_in int 4096
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call convdwclip_10__chw
+kernel pzd_chw16-e05e605a
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 98560 in
+arg wt ptr float32 3840 in
+arg bias ptr float32 384 in
+arg out ptr float32 75280 out
+arg C int 384
+arg H_in int 14
+arg W_in int 14
+arg H_out int 14
+arg W_out int 14
+arg S int 1
+arg cstep_in int 4096
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call convdwclip_11__chw
+kernel pzd_chw16-e05e605a
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 147712 in
+arg wt ptr float32 5760 in
+arg bias ptr float32 576 in
+arg out ptr float32 112912 out
+arg C int 576
+arg H_in int 14
+arg W_in int 14
+arg H_out int 14
+arg W_out int 14
+arg S int 1
+arg cstep_in int 4096
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call convdwclip_12__chw
+kernel pzd_chw16-e05e605a
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 147712 in
+arg wt ptr float32 5760 in
+arg bias ptr float32 576 in
+arg out ptr float32 112912 out
+arg C int 576
+arg H_in int 14
+arg W_in int 14
+arg H_out int 14
+arg W_out int 14
+arg S int 1
+arg cstep_in int 4096
+arg cstep_out int 3136
+arg done ptr int32 192 done
+end
+call convdwclip_13__chw
+kernel pzc_chw-a962ed40
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 147712 in
+arg wt ptr float32 5760 in
+arg bias ptr float32 576 in
+arg out ptr float32 28240 out
+arg C int 576
+arg H_in int 14
+arg W_in int 14
+arg H_out int 7
+arg W_out int 7
+arg S int 2
+arg cstep_in int 4096
+arg cstep_out int 784
+arg done ptr int32 192 done
+end
+call convdwclip_14__chw
+kernel pzd_chw16-e05e605a
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 77904 in
+arg wt ptr float32 9600 in
+arg bias ptr float32 960 in
+arg out ptr float32 47056 out
+arg C int 960
+arg H_in int 7
+arg W_in int 7
+arg H_out int 7
+arg W_out int 7
+arg S int 1
+arg cstep_in int 1296
+arg cstep_out int 784
+arg done ptr int32 192 done
+end
+call convdwclip_15__chw
+kernel pzd_chw16-e05e605a
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 77904 in
+arg wt ptr float32 9600 in
+arg bias ptr float32 960 in
+arg out ptr float32 47056 out
+arg C int 960
+arg H_in int 7
+arg W_in int 7
+arg H_out int 7
+arg W_out int 7
+arg S int 1
+arg cstep_in int 1296
+arg cstep_out int 784
+arg done ptr int32 192 done
+end
+call convdwclip_16__chw
+kernel pzd_chw16-e05e605a
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg inp ptr float32 77904 in
+arg wt ptr float32 9600 in
+arg bias ptr float32 960 in
+arg out ptr float32 47056 out
+arg C int 960
+arg H_in int 7
+arg W_in int 7
+arg H_out int 7
+arg W_out int 7
+arg S int 1
+arg cstep_in int 1296
+arg cstep_out int 784
+arg done ptr int32 192 done
+end
+call convclip_0__rec
+kernel im2col_rec16-bbbe9b23
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 153292 in
+arg B ptr float32 928 in
+arg Rec ptr float32 415888 out
+arg P int 12544
+arg Q int 27
+arg R int 32
+arg alpha float 0x3f800000
+arg Bias ptr float32 32 in
+arg S int 1
+arg M int 1
+arg done ptr int32 192 done
+end
+call convclip_1__rec
+kernel pw_rec32-d7ad6c4c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 200768 in
+arg B ptr float32 1600 in
+arg Rec ptr float32 1247632 out
+arg PT int 12544
+arg Q int 16
+arg R int 96
+arg alpha float 0x3f800000
+arg Bias ptr float32 96 in
+arg S int 349526
+arg M int 3
+arg done ptr int32 192 done
+end
+call convclip_2__rec
+kernel pw_rec16-51c02e28
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 3520 in
+arg Rec ptr float32 484432 out
+arg PT int 3584
+arg Q int 24
+arg R int 144
+arg alpha float 0x3f800000
+arg Bias ptr float32 144 in
+arg S int 116509
+arg M int 9
+arg done ptr int32 192 done
+end
+call convclip_3__rec
+kernel pw_rec16-51c02e28
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 3520 in
+arg Rec ptr float32 484432 out
+arg PT int 3584
+arg Q int 24
+arg R int 144
+arg alpha float 0x3f800000
+arg Bias ptr float32 144 in
+arg S int 116509
+arg M int 9
+arg done ptr int32 192 done
+end
+call convclip_4__rec
+kernel pw_rec32-c244b429
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 25152 in
+arg B ptr float32 6208 in
+arg Rec ptr float32 172816 out
+arg PT int 896
+arg Q int 32
+arg R int 192
+arg alpha float 0x3f800000
+arg Bias ptr float32 192 in
+arg S int 174763
+arg M int 6
+arg done ptr int32 192 done
+end
+call convclip_5__rec
+kernel pw_rec32-c244b429
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 25152 in
+arg B ptr float32 6208 in
+arg Rec ptr float32 172816 out
+arg PT int 896
+arg Q int 32
+arg R int 192
+arg alpha float 0x3f800000
+arg Bias ptr float32 192 in
+arg S int 174763
+arg M int 6
+arg done ptr int32 192 done
+end
+call conv_6__add
+kernel pw_add32-c2cde008
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 451648 in
+arg B ptr float32 4672 in
+arg Y ptr float32 75280 out
+arg P int 3136
+arg Q int 144
+arg R int 32
+arg Res ptr float32 75328 in
+arg Bias ptr float32 32 in
+arg S int 524288
+arg M int 2
+arg done ptr int32 192 done
+end
+call conv_10__add
+kernel pw_add32-93bb0750
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 150592 in
+arg B ptr float32 6208 in
+arg Y ptr float32 25104 out
+arg P int 784
+arg Q int 192
+arg R int 32
+arg Res ptr float32 25152 in
+arg Bias ptr float32 32 in
+arg S int 524288
+arg M int 2
+arg done ptr int32 192 done
+end
+call conv_12__add
+kernel pw_add32-93bb0750
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 150592 in
+arg B ptr float32 6208 in
+arg Y ptr float32 25104 out
+arg P int 784
+arg Q int 192
+arg R int 32
+arg Res ptr float32 25152 in
+arg Bias ptr float32 32 in
+arg S int 524288
+arg M int 2
+arg done ptr int32 192 done
+end
+call conv_16__add
+kernel pw_add32_pp-ae570222
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 24640 in
+arg Y ptr float32 12560 out
+arg P int 208
+arg Q int 384
+arg R int 64
+arg Res ptr float32 13376 in
+arg Bias ptr float32 64 in
+arg S int 262144
+arg M int 4
+arg done ptr int32 192 done
+end
+call conv_18__add
+kernel pw_add32-fd2c448a
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 24640 in
+arg Y ptr float32 12560 out
+arg P int 208
+arg Q int 384
+arg R int 64
+arg Res ptr float32 12608 in
+arg Bias ptr float32 64 in
+arg S int 262144
+arg M int 4
+arg done ptr int32 192 done
+end
+call conv_20__add
+kernel pw_add32-fd2c448a
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 24640 in
+arg Y ptr float32 12560 out
+arg P int 208
+arg Q int 384
+arg R int 64
+arg Res ptr float32 12608 in
+arg Bias ptr float32 64 in
+arg S int 262144
+arg M int 4
+arg done ptr int32 192 done
+end
+call conv_24__add
+kernel pw_add32_pp-62174d17
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 112960 in
+arg B ptr float32 55360 in
+arg Y ptr float32 18832 out
+arg P int 208
+arg Q int 576
+arg R int 96
+arg Res ptr float32 20032 in
+arg Bias ptr float32 96 in
+arg S int 174763
+arg M int 6
+arg done ptr int32 192 done
+end
+call conv_26__add
+kernel pw_add32-3ea5b3bb
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 112960 in
+arg B ptr float32 55360 in
+arg Y ptr float32 18832 out
+arg P int 208
+arg Q int 576
+arg R int 96
+arg Res ptr float32 18880 in
+arg Bias ptr float32 96 in
+arg S int 174763
+arg M int 6
+arg done ptr int32 192 done
+end
+call conv_30__add
+kernel pw_add32_pp-2df3b206
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 47104 in
+arg B ptr float32 153664 in
+arg Y ptr float32 7856 out
+arg P int 64
+arg Q int 960
+arg R int 160
+arg Res ptr float32 10304 in
+arg Bias ptr float32 160 in
+arg S int 104858
+arg M int 10
+arg done ptr int32 192 done
+end
+call conv_32__add
+kernel pw_add32-9ae05596
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 47104 in
+arg B ptr float32 153664 in
+arg Y ptr float32 7856 out
+arg P int 64
+arg Q int 960
+arg R int 160
+arg Res ptr float32 7904 in
+arg Bias ptr float32 160 in
+arg S int 104858
+arg M int 10
+arg done ptr int32 192 done
+end
+call gap_0
+kernel gap_avg-58911429
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg src ptr float32 81920 in
+arg dst ptr float32 1280 out
+arg C int 1280
+arg P int 49
+arg cstride int 64
+arg clip int 1
+arg inv float 0x3ca72f05
+arg done ptr int32 192 done
+end
+call linear_36
+kernel fc_oc16-dd4bc72f
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg x ptr float32 1280 in
+arg W ptr float32 1290240 in
+arg Bias ptr float32 1008 in
+arg y ptr float32 1008 out
+arg K int 1280
+arg OC int 1000
+arg done ptr int32 192 done
+end
+call fz_7
+kernel fz_pw_blk32_pp__pzd_chw16-9ab2f54c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg stash ptr int32 384 inout
+arg a_A ptr float32 13376 in
+arg a_B ptr float32 24640 in
+arg a_Blk ptr float32 98560 inout
+arg a_PT int 224
+arg a_Q int 64
+arg a_R int 384
+arg a_alpha float 0x3f800000
+arg a_Bias ptr float32 384 in
+arg a_S int 43691
+arg a_M int 24
+arg a_done ptr int32 192 out
+arg b_wt ptr float32 3840 in
+arg b_bias ptr float32 384 in
+arg b_out ptr float32 75280 out
+arg b_C int 384
+arg b_H_in int 14
+arg b_W_in int 14
+arg b_H_out int 14
+arg b_W_out int 14
+arg b_S int 1
+arg b_cstep_in int 4096
+arg b_cstep_out int 3136
+arg done ptr int32 192 done
+end
+call fz_8
+kernel fz_pw_blk32__pzd_chw16-5b55e1bb
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg stash ptr int32 384 inout
+arg a_A ptr float32 12608 in
+arg a_B ptr float32 24640 in
+arg a_Blk ptr float32 98560 inout
+arg a_PT int 224
+arg a_Q int 64
+arg a_R int 384
+arg a_alpha float 0x3f800000
+arg a_Bias ptr float32 384 in
+arg a_S int 43691
+arg a_M int 24
+arg a_done ptr int32 192 out
+arg b_wt ptr float32 3840 in
+arg b_bias ptr float32 384 in
+arg b_out ptr float32 75280 out
+arg b_C int 384
+arg b_H_in int 14
+arg b_W_in int 14
+arg b_H_out int 14
+arg b_W_out int 14
+arg b_S int 1
+arg b_cstep_in int 4096
+arg b_cstep_out int 3136
+arg done ptr int32 192 done
+end
+call fz_9
+kernel fz_pw_blk32__pzd_chw16-5b55e1bb
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg stash ptr int32 384 inout
+arg a_A ptr float32 12608 in
+arg a_B ptr float32 24640 in
+arg a_Blk ptr float32 98560 inout
+arg a_PT int 224
+arg a_Q int 64
+arg a_R int 384
+arg a_alpha float 0x3f800000
+arg a_Bias ptr float32 384 in
+arg a_S int 43691
+arg a_M int 24
+arg a_done ptr int32 192 out
+arg b_wt ptr float32 3840 in
+arg b_bias ptr float32 384 in
+arg b_out ptr float32 75280 out
+arg b_C int 384
+arg b_H_in int 14
+arg b_W_in int 14
+arg b_H_out int 14
+arg b_W_out int 14
+arg b_S int 1
+arg b_cstep_in int 4096
+arg b_cstep_out int 3136
+arg done ptr int32 192 done
+end
+call fz_10
+kernel fz_pw_blk32__pzd_chw16-5b55e1bb
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg stash ptr int32 384 inout
+arg a_A ptr float32 12608 in
+arg a_B ptr float32 24640 in
+arg a_Blk ptr float32 98560 inout
+arg a_PT int 224
+arg a_Q int 64
+arg a_R int 384
+arg a_alpha float 0x3f800000
+arg a_Bias ptr float32 384 in
+arg a_S int 43691
+arg a_M int 24
+arg a_done ptr int32 192 out
+arg b_wt ptr float32 3840 in
+arg b_bias ptr float32 384 in
+arg b_out ptr float32 75280 out
+arg b_C int 384
+arg b_H_in int 14
+arg b_W_in int 14
+arg b_H_out int 14
+arg b_W_out int 14
+arg b_S int 1
+arg b_cstep_in int 4096
+arg b_cstep_out int 3136
+arg done ptr int32 192 done
+end
+call fz_11
+kernel fz_pw_blk32_pp__pzd_chw16-9ab2f54c
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg stash ptr int32 384 inout
+arg a_A ptr float32 20032 in
+arg a_B ptr float32 55360 in
+arg a_Blk ptr float32 147712 inout
+arg a_PT int 224
+arg a_Q int 96
+arg a_R int 576
+arg a_alpha float 0x3f800000
+arg a_Bias ptr float32 576 in
+arg a_S int 29128
+arg a_M int 36
+arg a_done ptr int32 192 out
+arg b_wt ptr float32 5760 in
+arg b_bias ptr float32 576 in
+arg b_out ptr float32 112912 out
+arg b_C int 576
+arg b_H_in int 14
+arg b_W_in int 14
+arg b_H_out int 14
+arg b_W_out int 14
+arg b_S int 1
+arg b_cstep_in int 4096
+arg b_cstep_out int 3136
+arg done ptr int32 192 done
+end
+call fz_12
+kernel fz_pw_blk32__pzd_chw16-5b55e1bb
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg stash ptr int32 384 inout
+arg a_A ptr float32 18880 in
+arg a_B ptr float32 55360 in
+arg a_Blk ptr float32 147712 inout
+arg a_PT int 224
+arg a_Q int 96
+arg a_R int 576
+arg a_alpha float 0x3f800000
+arg a_Bias ptr float32 576 in
+arg a_S int 29128
+arg a_M int 36
+arg a_done ptr int32 192 out
+arg b_wt ptr float32 5760 in
+arg b_bias ptr float32 576 in
+arg b_out ptr float32 112912 out
+arg b_C int 576
+arg b_H_in int 14
+arg b_W_in int 14
+arg b_H_out int 14
+arg b_W_out int 14
+arg b_S int 1
+arg b_cstep_in int 4096
+arg b_cstep_out int 3136
+arg done ptr int32 192 done
+end
+call fz_14
+kernel fz_pw_blk32_pp__pzd_chw16-0fcc06bd
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg stash ptr int32 384 inout
+arg a_A ptr float32 10304 in
+arg a_B ptr float32 153664 in
+arg a_Blk ptr float32 77904 inout
+arg a_PT int 64
+arg a_Q int 160
+arg a_R int 960
+arg a_alpha float 0x3f800000
+arg a_Bias ptr float32 960 in
+arg a_S int 17477
+arg a_M int 60
+arg a_done ptr int32 192 out
+arg b_wt ptr float32 9600 in
+arg b_bias ptr float32 960 in
+arg b_out ptr float32 47056 out
+arg b_C int 960
+arg b_H_in int 7
+arg b_W_in int 7
+arg b_H_out int 7
+arg b_W_out int 7
+arg b_S int 1
+arg b_cstep_in int 1296
+arg b_cstep_out int 784
+arg done ptr int32 192 done
+end
+call fz_15
+kernel fz_pw_blk32__pzd_chw16-894b6058
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg stash ptr int32 384 inout
+arg a_A ptr float32 7904 in
+arg a_B ptr float32 153664 in
+arg a_Blk ptr float32 77904 inout
+arg a_PT int 64
+arg a_Q int 160
+arg a_R int 960
+arg a_alpha float 0x3f800000
+arg a_Bias ptr float32 960 in
+arg a_S int 17477
+arg a_M int 60
+arg a_done ptr int32 192 out
+arg b_wt ptr float32 9600 in
+arg b_bias ptr float32 960 in
+arg b_out ptr float32 47056 out
+arg b_C int 960
+arg b_H_in int 7
+arg b_W_in int 7
+arg b_H_out int 7
+arg b_W_out int 7
+arg b_S int 1
+arg b_cstep_in int 1296
+arg b_cstep_out int 784
+arg done ptr int32 192 done
+end
+call fz_16
+kernel fz_pw_blk32__pzd_chw16-894b6058
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg stash ptr int32 384 inout
+arg a_A ptr float32 7904 in
+arg a_B ptr float32 153664 in
+arg a_Blk ptr float32 77904 inout
+arg a_PT int 64
+arg a_Q int 160
+arg a_R int 960
+arg a_alpha float 0x3f800000
+arg a_Bias ptr float32 960 in
+arg a_S int 17477
+arg a_M int 60
+arg a_done ptr int32 192 out
+arg b_wt ptr float32 9600 in
+arg b_bias ptr float32 960 in
+arg b_out ptr float32 47056 out
+arg b_C int 960
+arg b_H_in int 7
+arg b_W_in int 7
+arg b_H_out int 7
+arg b_W_out int 7
+arg b_S int 1
+arg b_cstep_in int 1296
+arg b_cstep_out int 784
+arg done ptr int32 192 done
+end
+call rd_1
+kernel recdw-50ae127e
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 200768 in
+arg B ptr float32 1600 in
+arg Bias ptr float32 96 in
+arg wt ptr float32 1536 in
+arg out ptr float32 301072 out
+arg done ptr int32 192 done
+end
+call rd_3
+kernel recdw-fe09ae76
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 3520 in
+arg Bias ptr float32 144 in
+arg wt ptr float32 2304 in
+arg out ptr float32 112912 out
+arg done ptr int32 192 done
+end
+call rd_2
+kernel recdw1-fa69ac42
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 75328 in
+arg B ptr float32 3520 in
+arg Bias ptr float32 144 in
+arg wt ptr float32 2304 in
+arg out ptr float32 451600 out
+arg done ptr int32 192 done
+end
+call rd_4
+kernel recdw1-33af1d02
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 25152 in
+arg B ptr float32 6208 in
+arg Bias ptr float32 192 in
+arg wt ptr float32 3072 in
+arg out ptr float32 150544 out
+arg done ptr int32 192 done
+end
+call rd_5
+kernel recdw1-33af1d02
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg A ptr float32 25152 in
+arg B ptr float32 6208 in
+arg Bias ptr float32 192 in
+arg wt ptr float32 3072 in
+arg out ptr float32 150544 out
+arg done ptr int32 192 done
+end
