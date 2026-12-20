@@ -1,17 +1,17 @@
 # mnv2 net description (generated; do not edit by hand)
 qnet 1
 arena 12254912
-weights 8891456
+weights 14056448
 input convclip_0__A 3 224 224 rec
-output out 1280 1 1
+output out 1000 1 1
 blob convclip_0__A 0 613168 0 0
-blob rec16_112x112 613184 4991832 0 38
-blob done 5605056 768 0 38
-blob rec16_56x56 5605824 1938360 0 38
-blob rec16_28x28 7544192 691560 0 38
-blob blk16_28x28 8235776 693120 0 38
-blob blk16_14x14 8928896 590848 0 38
-blob blk16_7x7 9519744 311616 0 38
+blob rec16_112x112 613184 4991832 0 40
+blob done 5605056 768 0 40
+blob rec16_56x56 5605824 1938360 0 40
+blob rec16_28x28 7544192 691560 0 40
+blob blk16_28x28 8235776 693120 0 40
+blob blk16_14x14 8928896 590848 0 40
+blob blk16_7x7 9519744 311616 0 40
 blob convdwclip_0__out 9831360 1605888 1 2
 blob conv_2__Ct 11437248 803072 2 3
 blob convdwclip_1__out 9831360 1204480 3 4
@@ -57,7 +57,9 @@ blob convdwclip_16__y 0 188416 35 36
 blob fz_stash_16 12252608 1536 35 35
 blob conv_34__Ct 188416 82176 36 37
 blob convclip_17__Ct 270592 327936 37 38
-blob out 0 5120 38 38
+blob gap_0__y 0 5120 38 39
+blob linear_36__y 5120 4032 39 40
+blob out 0 4032 40 40
 const convclip_0__biasp 0 128 convclip_0 biasp
 const convclip_0__B 128 3712 convclip_0 B
 const convdwclip_0__wt 3840 2048 convdwclip_0 wt_rec16
@@ -162,6 +164,8 @@ const conv_34__biasp 6017344 1280 conv_34 biasp
 const conv_34__B 6018624 1229056 conv_34 B
 const convclip_17__biasp 7247680 5120 convclip_17 biasp
 const convclip_17__B 7252800 1638656 convclip_17 B
+const linear_36__w16 8891456 5160960 linear_36 fc_w16
+const linear_36__biasp 14052416 4032 linear_36 biasp
 call convclip_0__rec A=convclip_0__A B=convclip_0__B Rec=rec16_112x112 Bias=convclip_0__biasp done=done
 call convdwclip_0 inp=rec16_112x112 wt=convdwclip_0__wt bias=convdwclip_0__bias out=convdwclip_0__out done=done
 call conv_2 A=convdwclip_0__out B=conv_2__B Ct=conv_2__Ct Bias=conv_2__biasp done=done
@@ -200,4 +204,6 @@ call conv_32__add A=convdwclip_15__y B=conv_32__B Y=add_9__y Res=add_8__y Bias=c
 call fz_16 stash=fz_stash_16 a_A=add_9__y a_B=convclip_16__B a_Blk=blk16_7x7 a_Bias=convclip_16__biasp a_done=fz_donea b_wt=convdwclip_16__wt b_bias=convdwclip_16__bias b_out=convdwclip_16__y done=done
 call conv_34 A=convdwclip_16__y B=conv_34__B Ct=conv_34__Ct Bias=conv_34__biasp done=done
 call convclip_17 A=conv_34__Ct B=convclip_17__B Ct=convclip_17__Ct Bias=convclip_17__biasp done=done
-call gap_0 src=convclip_17__Ct dst=out done=done
+call gap_0 src=convclip_17__Ct dst=gap_0__y done=done
+call linear_36 x=gap_0__y W=linear_36__w16 Bias=linear_36__biasp y=linear_36__y done=done
+call softmax_0 z=linear_36__y p=out done=done

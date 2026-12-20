@@ -1,0 +1,203 @@
+# mnv2 net description (generated; do not edit by hand)
+qnet 1
+arena 12254912
+weights 8891456
+input convclip_0__A 3 224 224 rec
+output out 1280 1 1
+blob convclip_0__A 0 613168 0 0
+blob rec16_112x112 613184 4991832 0 38
+blob done 5605056 768 0 38
+blob rec16_56x56 5605824 1938360 0 38
+blob rec16_28x28 7544192 691560 0 38
+blob blk16_28x28 8235776 693120 0 38
+blob blk16_14x14 8928896 590848 0 38
+blob blk16_7x7 9519744 311616 0 38
+blob convdwclip_0__out 9831360 1605888 1 2
+blob conv_2__Ct 11437248 803072 2 3
+blob convdwclip_1__out 9831360 1204480 3 4
+blob conv_4__Ct 0 401664 4 6
+blob convdwclip_2__out 9831360 1806592 5 6
+blob add_0__y 11637952 301312 6 7
+blob convdwclip_3__out 0 451840 7 8
+blob conv_8__Ct 451840 100608 8 10
+blob convdwclip_4__out 9831360 602368 9 10
+blob add_1__y 0 100608 10 12
+blob convdwclip_5__out 9831360 602368 11 12
+blob add_2__y 100608 100608 12 13
+blob convdwclip_6__y 0 150784 14 15
+blob conv_14__Ct 150784 53504 15 17
+blob convdwclip_7__y 204288 301312 16 17
+blob fz_stash_7 12240320 1536 16 16
+blob fz_donea 12254144 768 16 35
+blob add_3__y 0 50432 17 19
+blob convdwclip_8__y 50432 301312 18 19
+blob fz_stash_8 12241856 1536 18 18
+blob add_4__y 351744 50432 19 21
+blob convdwclip_9__y 0 301312 20 21
+blob fz_stash_9 12243392 1536 20 20
+blob add_5__y 301312 50432 21 22
+blob convdwclip_10__y 0 301312 22 23
+blob fz_stash_10 12244928 1536 22 22
+blob conv_22__Ct 301312 80128 23 25
+blob convdwclip_11__y 9831360 451840 24 25
+blob fz_stash_11 12246464 1536 24 24
+blob add_6__y 0 75520 25 27
+blob convdwclip_12__y 75520 451840 26 27
+blob fz_stash_12 12248000 1536 26 26
+blob add_7__y 527360 75520 27 28
+blob convdwclip_13__y 0 113152 29 30
+blob conv_28__Ct 113152 41216 30 32
+blob convdwclip_14__y 154368 188416 31 32
+blob fz_stash_14 12249536 1536 31 31
+blob add_8__y 0 31616 32 34
+blob convdwclip_15__y 31616 188416 33 34
+blob fz_stash_15 12251072 1536 33 33
+blob add_9__y 220032 31616 34 35
+blob convdwclip_16__y 0 188416 35 36
+blob fz_stash_16 12252608 1536 35 35
+blob conv_34__Ct 188416 82176 36 37
+blob convclip_17__Ct 270592 327936 37 38
+blob out 0 5120 38 38
+const convclip_0__biasp 0 128 convclip_0 biasp
+const convclip_0__B 128 3712 convclip_0 B
+const convdwclip_0__wt 3840 2048 convdwclip_0 wt_rec16
+const convdwclip_0__bias 5888 128 convdwclip_0 bias
+const conv_2__biasp 6016 64 conv_2 biasp
+const conv_2__B 6080 2304 conv_2 B
+const convclip_1__biasp 8384 384 convclip_1 biasp
+const convclip_1__B 8768 6400 convclip_1 B
+const convdwclip_1__wt 15168 6144 convdwclip_1 wt_rec16
+const convdwclip_1__bias 21312 384 convdwclip_1 bias
+const conv_4__biasp 21696 128 conv_4 biasp
+const conv_4__B 21824 12544 conv_4 B
+const convclip_2__biasp 34368 576 convclip_2 biasp
+const convclip_2__B 34944 14080 convclip_2 B
+const convdwclip_2__wt 49024 9216 convdwclip_2 wt_rec16
+const convdwclip_2__bias 58240 576 convdwclip_2 bias
+const conv_6__biasp 58816 128 conv_6 biasp
+const conv_6__B 58944 18688 conv_6 B
+const convclip_3__biasp 77632 576 convclip_3 biasp
+const convclip_3__B 78208 14080 convclip_3 B
+const convdwclip_3__wt 92288 9216 convdwclip_3 wt_rec16
+const convdwclip_3__bias 101504 576 convdwclip_3 bias
+const conv_8__biasp 102080 128 conv_8 biasp
+const conv_8__B 102208 18432 conv_8 B
+const convclip_4__biasp 120640 768 convclip_4 biasp
+const convclip_4__B 121408 24832 convclip_4 B
+const convdwclip_4__wt 146240 12288 convdwclip_4 wt_rec16
+const convdwclip_4__bias 158528 768 convdwclip_4 bias
+const conv_10__biasp 159296 128 conv_10 biasp
+const conv_10__B 159424 24832 conv_10 B
+const convclip_5__biasp 184256 768 convclip_5 biasp
+const convclip_5__B 185024 24832 convclip_5 B
+const convdwclip_5__wt 209856 12288 convdwclip_5 wt_rec16
+const convdwclip_5__bias 222144 768 convdwclip_5 bias
+const conv_12__biasp 222912 128 conv_12 biasp
+const conv_12__B 223040 24832 conv_12 B
+const convclip_6__biasp 247872 768 convclip_6 biasp
+const convclip_6__B 248640 24832 convclip_6 B
+const convdwclip_6__wt 273472 7680 convdwclip_6 wt_blk16
+const convdwclip_6__bias 281152 768 convdwclip_6 bias
+const conv_14__biasp 281920 256 conv_14 biasp
+const conv_14__B 282176 49408 conv_14 B
+const convclip_7__biasp 331584 1536 convclip_7 biasp
+const convclip_7__B 333120 98560 convclip_7 B
+const convdwclip_7__wt 431680 15360 convdwclip_7 wt_blk16
+const convdwclip_7__bias 447040 1536 convdwclip_7 bias
+const conv_16__biasp 448576 256 conv_16 biasp
+const conv_16__B 448832 98560 conv_16 B
+const convclip_8__biasp 547392 1536 convclip_8 biasp
+const convclip_8__B 548928 98560 convclip_8 B
+const convdwclip_8__wt 647488 15360 convdwclip_8 wt_blk16
+const convdwclip_8__bias 662848 1536 convdwclip_8 bias
+const conv_18__biasp 664384 256 conv_18 biasp
+const conv_18__B 664640 98560 conv_18 B
+const convclip_9__biasp 763200 1536 convclip_9 biasp
+const convclip_9__B 764736 98560 convclip_9 B
+const convdwclip_9__wt 863296 15360 convdwclip_9 wt_blk16
+const convdwclip_9__bias 878656 1536 convdwclip_9 bias
+const conv_20__biasp 880192 256 conv_20 biasp
+const conv_20__B 880448 98560 conv_20 B
+const convclip_10__biasp 979008 1536 convclip_10 biasp
+const convclip_10__B 980544 98560 convclip_10 B
+const convdwclip_10__wt 1079104 15360 convdwclip_10 wt_blk16
+const convdwclip_10__bias 1094464 1536 convdwclip_10 bias
+const conv_22__biasp 1096000 384 conv_22 biasp
+const conv_22__B 1096384 147712 conv_22 B
+const convclip_11__biasp 1244096 2304 convclip_11 biasp
+const convclip_11__B 1246400 221440 convclip_11 B
+const convdwclip_11__wt 1467840 23040 convdwclip_11 wt_blk16
+const convdwclip_11__bias 1490880 2304 convdwclip_11 bias
+const conv_24__biasp 1493184 384 conv_24 biasp
+const conv_24__B 1493568 221440 conv_24 B
+const convclip_12__biasp 1715008 2304 convclip_12 biasp
+const convclip_12__B 1717312 221440 convclip_12 B
+const convdwclip_12__wt 1938752 23040 convdwclip_12 wt_blk16
+const convdwclip_12__bias 1961792 2304 convdwclip_12 bias
+const conv_26__biasp 1964096 384 conv_26 biasp
+const conv_26__B 1964480 221440 conv_26 B
+const convclip_13__biasp 2185920 2304 convclip_13 biasp
+const convclip_13__B 2188224 221440 convclip_13 B
+const convdwclip_13__wt 2409664 23040 convdwclip_13 wt_blk16
+const convdwclip_13__bias 2432704 2304 convdwclip_13 bias
+const conv_28__biasp 2435008 640 conv_28 biasp
+const conv_28__B 2435648 368896 conv_28 B
+const convclip_14__biasp 2804544 3840 convclip_14 biasp
+const convclip_14__B 2808384 614656 convclip_14 B
+const convdwclip_14__wt 3423040 38400 convdwclip_14 wt_blk16
+const convdwclip_14__bias 3461440 3840 convdwclip_14 bias
+const conv_30__biasp 3465280 640 conv_30 biasp
+const conv_30__B 3465920 614656 conv_30 B
+const convclip_15__biasp 4080576 3840 convclip_15 biasp
+const convclip_15__B 4084416 614656 convclip_15 B
+const convdwclip_15__wt 4699072 38400 convdwclip_15 wt_blk16
+const convdwclip_15__bias 4737472 3840 convdwclip_15 bias
+const conv_32__biasp 4741312 640 conv_32 biasp
+const conv_32__B 4741952 614656 conv_32 B
+const convclip_16__biasp 5356608 3840 convclip_16 biasp
+const convclip_16__B 5360448 614656 convclip_16 B
+const convdwclip_16__wt 5975104 38400 convdwclip_16 wt_blk16
+const convdwclip_16__bias 6013504 3840 convdwclip_16 bias
+const conv_34__biasp 6017344 1280 conv_34 biasp
+const conv_34__B 6018624 1229056 conv_34 B
+const convclip_17__biasp 7247680 5120 convclip_17 biasp
+const convclip_17__B 7252800 1638656 convclip_17 B
+call convclip_0__rec A=convclip_0__A B=convclip_0__B Rec=rec16_112x112 Bias=convclip_0__biasp done=done
+call convdwclip_0 inp=rec16_112x112 wt=convdwclip_0__wt bias=convdwclip_0__bias out=convdwclip_0__out done=done
+call conv_2 A=convdwclip_0__out B=conv_2__B Ct=conv_2__Ct Bias=conv_2__biasp done=done
+call rd_1 A=conv_2__Ct B=convclip_1__B Bias=convclip_1__biasp wt=convdwclip_1__wt out=convdwclip_1__out done=done
+call conv_4 A=convdwclip_1__out B=conv_4__B Ct=conv_4__Ct Bias=conv_4__biasp done=done
+call rd_2 A=conv_4__Ct B=convclip_2__B Bias=convclip_2__biasp wt=convdwclip_2__wt out=convdwclip_2__out done=done
+call conv_6__add A=convdwclip_2__out B=conv_6__B Y=add_0__y Res=conv_4__Ct Bias=conv_6__biasp done=done
+call rd_3 A=add_0__y B=convclip_3__B Bias=convclip_3__biasp wt=convdwclip_3__wt out=convdwclip_3__out done=done
+call conv_8 A=convdwclip_3__out B=conv_8__B Ct=conv_8__Ct Bias=conv_8__biasp done=done
+call rd_4 A=conv_8__Ct B=convclip_4__B Bias=convclip_4__biasp wt=convdwclip_4__wt out=convdwclip_4__out done=done
+call conv_10__add A=convdwclip_4__out B=conv_10__B Y=add_1__y Res=conv_8__Ct Bias=conv_10__biasp done=done
+call rd_5 A=add_1__y B=convclip_5__B Bias=convclip_5__biasp wt=convdwclip_5__wt out=convdwclip_5__out done=done
+call conv_12__add A=convdwclip_5__out B=conv_12__B Y=add_2__y Res=add_1__y Bias=conv_12__biasp done=done
+call convclip_6__blk A=add_2__y B=convclip_6__B Blk=blk16_28x28 Bias=convclip_6__biasp done=done
+call convdwclip_6__chw inp=blk16_28x28 wt=convdwclip_6__wt bias=convdwclip_6__bias out=convdwclip_6__y done=done
+call conv_14 A=convdwclip_6__y B=conv_14__B Ct=conv_14__Ct Bias=conv_14__biasp done=done
+call fz_7 stash=fz_stash_7 a_A=conv_14__Ct a_B=convclip_7__B a_Blk=blk16_14x14 a_Bias=convclip_7__biasp a_done=fz_donea b_wt=convdwclip_7__wt b_bias=convdwclip_7__bias b_out=convdwclip_7__y done=done
+call conv_16__add A=convdwclip_7__y B=conv_16__B Y=add_3__y Res=conv_14__Ct Bias=conv_16__biasp done=done
+call fz_8 stash=fz_stash_8 a_A=add_3__y a_B=convclip_8__B a_Blk=blk16_14x14 a_Bias=convclip_8__biasp a_done=fz_donea b_wt=convdwclip_8__wt b_bias=convdwclip_8__bias b_out=convdwclip_8__y done=done
+call conv_18__add A=convdwclip_8__y B=conv_18__B Y=add_4__y Res=add_3__y Bias=conv_18__biasp done=done
+call fz_9 stash=fz_stash_9 a_A=add_4__y a_B=convclip_9__B a_Blk=blk16_14x14 a_Bias=convclip_9__biasp a_done=fz_donea b_wt=convdwclip_9__wt b_bias=convdwclip_9__bias b_out=convdwclip_9__y done=done
+call conv_20__add A=convdwclip_9__y B=conv_20__B Y=add_5__y Res=add_4__y Bias=conv_20__biasp done=done
+call fz_10 stash=fz_stash_10 a_A=add_5__y a_B=convclip_10__B a_Blk=blk16_14x14 a_Bias=convclip_10__biasp a_done=fz_donea b_wt=convdwclip_10__wt b_bias=convdwclip_10__bias b_out=convdwclip_10__y done=done
+call conv_22 A=convdwclip_10__y B=conv_22__B Ct=conv_22__Ct Bias=conv_22__biasp done=done
+call fz_11 stash=fz_stash_11 a_A=conv_22__Ct a_B=convclip_11__B a_Blk=blk16_14x14 a_Bias=convclip_11__biasp a_done=fz_donea b_wt=convdwclip_11__wt b_bias=convdwclip_11__bias b_out=convdwclip_11__y done=done
+call conv_24__add A=convdwclip_11__y B=conv_24__B Y=add_6__y Res=conv_22__Ct Bias=conv_24__biasp done=done
+call fz_12 stash=fz_stash_12 a_A=add_6__y a_B=convclip_12__B a_Blk=blk16_14x14 a_Bias=convclip_12__biasp a_done=fz_donea b_wt=convdwclip_12__wt b_bias=convdwclip_12__bias b_out=convdwclip_12__y done=done
+call conv_26__add A=convdwclip_12__y B=conv_26__B Y=add_7__y Res=add_6__y Bias=conv_26__biasp done=done
+call convclip_13__blk A=add_7__y B=convclip_13__B Blk=blk16_14x14 Bias=convclip_13__biasp done=done
+call convdwclip_13__chw inp=blk16_14x14 wt=convdwclip_13__wt bias=convdwclip_13__bias out=convdwclip_13__y done=done
+call conv_28 A=convdwclip_13__y B=conv_28__B Ct=conv_28__Ct Bias=conv_28__biasp done=done
+call fz_14 stash=fz_stash_14 a_A=conv_28__Ct a_B=convclip_14__B a_Blk=blk16_7x7 a_Bias=convclip_14__biasp a_done=fz_donea b_wt=convdwclip_14__wt b_bias=convdwclip_14__bias b_out=convdwclip_14__y done=done
+call conv_30__add A=convdwclip_14__y B=conv_30__B Y=add_8__y Res=conv_28__Ct Bias=conv_30__biasp done=done
+call fz_15 stash=fz_stash_15 a_A=add_8__y a_B=convclip_15__B a_Blk=blk16_7x7 a_Bias=convclip_15__biasp a_done=fz_donea b_wt=convdwclip_15__wt b_bias=convdwclip_15__bias b_out=convdwclip_15__y done=done
+call conv_32__add A=convdwclip_15__y B=conv_32__B Y=add_9__y Res=add_8__y Bias=conv_32__biasp done=done
+call fz_16 stash=fz_stash_16 a_A=add_9__y a_B=convclip_16__B a_Blk=blk16_7x7 a_Bias=convclip_16__biasp a_done=fz_donea b_wt=convdwclip_16__wt b_bias=convdwclip_16__bias b_out=convdwclip_16__y done=done
+call conv_34 A=convdwclip_16__y B=conv_34__B Ct=conv_34__Ct Bias=conv_34__biasp done=done
+call convclip_17 A=conv_34__Ct B=convclip_17__B Ct=convclip_17__Ct Bias=convclip_17__biasp done=done
+call gap_0 src=convclip_17__Ct dst=out done=done

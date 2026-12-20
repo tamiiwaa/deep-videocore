@@ -23,6 +23,7 @@
 #define V3D_PCTRE_EN 0x80000000u
 #define V3D_MAP_BYTES 0x1000u
 
+// Matches the ioctl ABI of the Raspberry Pi vcsm-cma kernel driver (/dev/vcsm-cma).
 struct vcsm_cma_alloc {
     uint32_t size;
     uint32_t num;

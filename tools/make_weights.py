@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """make_weights.py - build the weight files for the mnv2 QPU runtime from torchvision's mobilenet_v2.
 
-Run this on a PC (or on the Pi) that has torch and torchvision. It writes three files:
+Run this on a PC (or on the Pi) that has torch and torchvision. It writes four files:
 
-  weights.bin   float32 weights of the 52 convolution layers (conv1 ... conv6_4), BatchNorm already folded
-                into the convolutions, laid out exactly as pack/net.meta ("const" lines) says. Pass it to
-                `runtime/qrt_cli net-run --weights` (run_mnv2.py does this for you).
-  fc.npz        the CPU-side classifier (Linear 1280 -> 1000): arrays "W" (1000, 1280) and "b" (1000,).
-  labels.txt    the 1000 ImageNet class names, one per line (from torchvision's weight metadata).
+  weights.bin           float32 weights of the 52 convolution layers (conv1 ... conv6_4), BatchNorm already folded
+                        into the convolutions, and of the classifier (Linear 1280 -> 1000, in the 16-output-wide
+                        layout of the fc kernel), laid out exactly as pack/net.meta ("const" lines) says. This is
+                        the default network: the classifier and the softmax run on the QPUs. Pass it to
+                        `runtime/qrt_cli net-run --weights` (run_mnv2.py does this for you).
+  weights_exit_cpu.bin  the same without the classifier, for the network of pack/exit_cpu/net.meta (it ends at the
+                        global average pool; run_mnv2.py --exit cpu runs the classifier on the CPU).
+  fc.npz                the CPU-side classifier (Linear 1280 -> 1000): arrays "W" (1000, 1280) and "b" (1000,).
+                        Only run_mnv2.py --exit cpu reads it.
+  labels.txt            the 1000 ImageNet class names, one per line (from torchvision's weight metadata).
 
   python3 tools/make_weights.py                # pretrained (IMAGENET1K_V1; downloads the checkpoint once)
   python3 tools/make_weights.py --random       # a random model (fixed seeds, see load_model)
@@ -29,8 +34,13 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 # repository root (the parent of tools/)
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
-# default net description
-DEFAULT_NET = os.path.join(ROOT, 'pack', 'net.meta')
+# network descriptions and the weight file made for each: (net.meta path, weight file name)
+NETS = (
+    (os.path.join(ROOT, 'pack', 'net.meta'), 'weights.bin'),
+    (os.path.join(ROOT, 'pack', 'exit_cpu', 'net.meta'), 'weights_exit_cpu.bin'),
+)
+# the classifier layer: name used in net.meta -> torchvision module path of its Linear
+FC_LAYER = ('linear_36', 'classifier.1')
 
 # Layer name -> torchvision modules. Each row is
 #   (layer name, Conv2d path, BatchNorm2d path, kind, in channels, out channels, kernel, stride)
@@ -93,7 +103,7 @@ LAYERS = (
 )
 
 # The kinds of "const" that pack/net.meta may contain, and what each one is (see const_values).
-CONST_KINDS = ('B', 'biasp', 'wt_rec16', 'wt_blk16', 'bias')
+CONST_KINDS = ('B', 'biasp', 'wt_rec16', 'wt_blk16', 'bias', 'fc_w16')
 
 
 def _ceil16(n):
@@ -155,8 +165,9 @@ def fold_bn(conv, bn):
 
 
 def collect_layers(model):
-    """Return {layer name: (W, b)} for the 52 layers of LAYERS, BatchNorm folded. Every module is checked
-    against the row of LAYERS (channels, kernel, stride, groups, padding); a mismatch raises ValueError.
+    """Return {layer name: (W, b)} for the 52 layers of LAYERS, BatchNorm folded, plus the classifier FC_LAYER
+    (W (1000, 1280), b (1000,)). Every module is checked against the row of LAYERS (channels, kernel, stride,
+    groups, padding) or, for the classifier, against the Linear shape; a mismatch raises ValueError.
     @param model : torchvision mobilenet_v2"""
     mods = dict(model.named_modules())
     out = {}
@@ -170,6 +181,11 @@ def collect_layers(model):
         if bn.num_features != cout:
             raise ValueError('{}: BatchNorm {} has {} channels, expected {}'.format(name, bpath, bn.num_features, cout))
         out[name] = fold_bn(conv, bn)
+    fc = mods[FC_LAYER[1]]
+    if (fc.in_features, fc.out_features) != (1280, 1000):
+        raise ValueError('{}: module {} is {} -> {} but a 1280 -> 1000 Linear is expected'.format(
+            FC_LAYER[0], FC_LAYER[1], fc.in_features, fc.out_features))
+    out[FC_LAYER[0]] = (fc.weight.detach().numpy().astype(np.float32), fc.bias.detach().numpy().astype(np.float32))
     return out
 
 
@@ -205,8 +221,10 @@ def const_values(what, W, b):
       wt_blk16  depthwise records per group of 16 channels, (C/16, 10, 16): [g][k][lane] with k = 0..8 the
                 3x3 weights, k = 9 the bias; lane = channel 16g + lane.
       bias      the bias as it is.
+      fc_w16    classifier matrix W (OC, K): zero-padded to a multiple of 16 rows, laid out (OC/16, K, 16) so that
+                W[o][k] is at [o // 16][k][o % 16] (each group of 16 outputs is one vector per k).
     @param what : the kind string of the const line
-    @param W : float32 weights, (OC, IC, k, k) or depthwise (C, 3, 3)
+    @param W : float32 weights, (OC, IC, k, k), depthwise (C, 3, 3) or classifier (OC, K)
     @param b : float32 bias (OC,)"""
     W = np.asarray(W, dtype=np.float32)
     b = np.asarray(b, dtype=np.float32)
@@ -234,6 +252,12 @@ def const_values(what, W, b):
         return rec.reshape(-1).copy()
     if what == 'bias':
         return b.copy()
+    if what == 'fc_w16':
+        oc, k = W.shape
+        g = _ceil16(oc) // 16
+        pad = np.zeros((g * 16, k), dtype=np.float32)
+        pad[:oc] = W
+        return np.ascontiguousarray(pad.reshape(g, 16, k).transpose(0, 2, 1)).reshape(-1)
     raise ValueError('unknown const kind {!r} (known: {})'.format(what, ', '.join(CONST_KINDS)))
 
 
@@ -276,26 +300,29 @@ def labels_of_imagenet():
 def main(argv=None):
     """Command line entry. Returns the exit status.
     @param argv : argument list (None means sys.argv[1:])"""
-    ap = argparse.ArgumentParser(description='Build weights.bin, fc.npz and labels.txt from torchvision mobilenet_v2.')
+    ap = argparse.ArgumentParser(description='Build weights.bin, weights_exit_cpu.bin, fc.npz and labels.txt from torchvision mobilenet_v2.')
     ap.add_argument('--random', action='store_true', help='use the random model (fixed seeds) instead of the pretrained weights')
-    ap.add_argument('--net', default=DEFAULT_NET, help='net description (default: pack/net.meta)')
-    ap.add_argument('--out-dir', default=ROOT, help='directory for weights.bin, fc.npz, labels.txt (default: repository root)')
+    ap.add_argument('--out-dir', default=ROOT, help='directory for the output files (default: repository root)')
     args = ap.parse_args(argv)
 
     model = load_model(random=args.random)
     layers = collect_layers(model)
-    total, consts = parse_net_meta(args.net)
-    kinds = sorted({c['what'] for c in consts})
-    bad = [k for k in kinds if k not in CONST_KINDS]
-    if bad:
-        print('error: {} contains const kinds this tool does not know: {}'.format(args.net, bad), file=sys.stderr)
-        return 2
-    weights = build_weights(total, consts, layers)
 
     os.makedirs(args.out_dir, exist_ok=True)
-    wpath = os.path.join(args.out_dir, 'weights.bin')
-    with open(wpath, 'wb') as fp:
-        fp.write(weights.astype('<f4').tobytes())
+    print('model: {}'.format('random (seeds 0 / 1)' if args.random else 'pretrained IMAGENET1K_V1'))
+    for net_path, name in NETS:
+        total, consts = parse_net_meta(net_path)
+        kinds = sorted({c['what'] for c in consts})
+        bad = [k for k in kinds if k not in CONST_KINDS]
+        if bad:
+            print('error: {} contains const kinds this tool does not know: {}'.format(net_path, bad), file=sys.stderr)
+            return 2
+        weights = build_weights(total, consts, layers)
+        wpath = os.path.join(args.out_dir, name)
+        with open(wpath, 'wb') as fp:
+            fp.write(weights.astype('<f4').tobytes())
+        print('{}: {} const lines, kinds: {}'.format(os.path.relpath(net_path, ROOT), len(consts), ', '.join(kinds)))
+        print('wrote {} ({} bytes)'.format(wpath, weights.size * 4))
 
     fc = model.classifier[1]
     fpath = os.path.join(args.out_dir, 'fc.npz')
@@ -305,9 +332,7 @@ def main(argv=None):
     with open(lpath, 'w', encoding='utf-8') as fp:
         fp.write('\n'.join(labels_of_imagenet()) + '\n')
 
-    print('model: {}'.format('random (seeds 0 / 1)' if args.random else 'pretrained IMAGENET1K_V1'))
-    print('layers: {} (BatchNorm folded), const lines: {}, kinds: {}'.format(len(layers), len(consts), ', '.join(kinds)))
-    print('wrote {} ({} bytes)'.format(wpath, weights.size * 4))
+    print('layers: {} (BatchNorm folded)'.format(len(layers) - 1))
     print('wrote {} (W {}, b {})'.format(fpath, tuple(fc.weight.shape), tuple(fc.bias.shape)))
     print('wrote {} (1000 classes)'.format(lpath))
     return 0

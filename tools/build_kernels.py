@@ -13,17 +13,17 @@ For every kernel it prints OK or NG; the exit status is 0 only if all of them ma
 
 Requirements
 ------------
-Python 3.9 or newer, numpy, and py-videocore (https://github.com/nineties/py-videocore,
+Python 3.9 or newer, numpy, and py-videocore (https://github.com/Idein/py-videocore,
 tested with commit 43fbb6b6b447b91c200aaf84e6d0cd2a765964e4). Only the assembler is used;
 the Raspberry Pi specific packages in py-videocore's requirements.txt (rpi-vcsm, ioctl-opt)
 are NOT needed. py-videocore can be found either way:
 
   # (a) installed into the environment
-  pip install numpy git+https://github.com/nineties/py-videocore
+  pip install numpy git+https://github.com/Idein/py-videocore
   python3 tools/build_kernels.py
 
   # (b) from a checkout, via PYTHONPATH (or --py-videocore DIR)
-  git clone https://github.com/nineties/py-videocore /path/to/py-videocore
+  git clone https://github.com/Idein/py-videocore /path/to/py-videocore
   PYTHONPATH=/path/to/py-videocore python3 tools/build_kernels.py
 
 Usage
@@ -102,7 +102,7 @@ def main():
         from videocore.assembler import assemble
     except ImportError as e:
         sys.stderr.write('cannot import py-videocore (%s).\n'
-                         'Install it (pip install git+https://github.com/nineties/py-videocore) or point PYTHONPATH /\n'
+                         'Install it (pip install git+https://github.com/Idein/py-videocore) or point PYTHONPATH /\n'
                          '--py-videocore at a checkout (tested commit %s). numpy is also required.\n' % (e, PVC_COMMIT))
         return 2
     print('py-videocore: %s' % os.path.dirname(os.path.abspath(videocore.__file__)))

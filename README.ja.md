@@ -1,164 +1,112 @@
-# deep-videocore: Raspberry Pi 3 の GPU（VideoCore IV の QPU）で MobileNetV2 を動かす
+# deep-videocore
 
-[English](README.md)
+[English](README.md) | 日本語 | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt-BR.md) | [Русский](README.ru.md)
 
-torchvision の `mobilenet_v2`（ImageNet・224x224・1000 クラス）を、**Raspberry Pi 3 の VideoCore IV GPU の 12 個の QPU** で動かすリポジトリです。
-GPU のドライバ類は使わず、ファームウェアの mailbox と連続メモリのデバイスだけを使います。計算はすべて float32 で、BatchNorm は畳み込みの重みに折り込み済み、ReLU6 はカーネルに融合しています。
+deep-videocore は、Raspberry Pi の VideoCore IV QPU で深層学習モデルの推論を実行します。
+C ランタイムと、固定のテンソル形状に特化した QPU カーネルを備えています。
 
-何がどこで動くか:
+MobileNetV2 の推論は、CPU 4 スレッドの ncnn と比べて **Pi 3 Model B+ で 1.6 倍**、
+**Pi Zero 2 W で 1.7 倍**高速です。実測値は[ベンチマーク](#ベンチマーク)を参照してください。
 
-| 部分 | 動く場所 |
-|---|---|
-| conv1・17 個の inverted residual ブロック・最後の 1x1 畳み込み・グローバル平均 pool（入力 3x224x224、出力 **1280 個**） | QPU（39 回の起動を順に実行） |
-| 分類器（Linear 1280 -> 1000）・softmax・画像の読み込みと正規化 | CPU（`run_mnv2.py` の numpy） |
+## 対応モデル
 
-Pi 3 Model B+ での実測は QPU の部分で 1 枚あたり約 **67 ms**（[計測の目安](#計測の目安)）。
+| モデル | 重み | 入力 | 出力 |
+| --- | --- | --- | --- |
+| MobileNetV2 | torchvision の `IMAGENET1K_V1` | 1 × 3 × 224 × 224（FP32、NCHW） | 1,000 クラスの確率 |
 
-## 必要なもの
+MobileNetV2 は最初の畳み込みから softmax までを QPU で実行します。画像の前処理と
+上位クラスの選出は CPU で行います。
 
-* **Raspberry Pi 3** と Linux。開発と、このリポジトリの値の計測はすべて **Raspberry Pi 3 Model B+（Rev 1.3、BCM2837）**・32 ビット ARM（armv7l、armhf）のユーザランドで行いました。
-  ほかの VideoCore IV のボードや他の OS のリリースは試していません。計測に使った OS のリリースは記録していません。
-  この README の手順（ビルド・`--check`・`--repeat`・画像の分類。普通のログインユーザで sudo なし）は、2026-12-17 に同じ種類のボード上の
-  Raspberry Pi OS 12「bookworm」（32 ビット。カーネル 6.6.74+rpt-rpi-v7・gcc 12.2.0・Python 3.11.2・numpy 1.24.2・Pillow 9.4.0）で
-  最初からやり直し、書いてあるとおりに動くことを確かめました。
-* デバイスノード `/dev/vcio` と `/dev/vcsm-cma` があること（Raspberry Pi のカーネルが提供します）。ランタイムはこの上に 32 MiB の連続バッファを取ります（`qrt_cli --data-mib N` で変えられます）。
-* Pi 側: `gcc`・`make`・Python 3・`numpy`。画像ファイルを分類するときだけ `Pillow`。
-* PC 側（重みを作る）: Python 3・`numpy`・`torch`・`torchvision`。学習済みの重みは torchvision が初回に download.pytorch.org から取得します（キャッシュがあればそれを使います）。
+## 動作環境
 
-### root は要りますか
+- **対応ボード** — Raspberry Pi Zero, 1, 2, or 3（VideoCore IV）。64 ビット版
+  Raspberry Pi OS Trixie を搭載した Raspberry Pi 3 Model B+ と Raspberry Pi Zero 2 W で動作確認済み。
+- **ホスト PC** — Python 3（venv、pip）、Git、rsync。
+- **Pi** — GCC、Make、Python 3、NumPy、rsync。画像ファイルを分類する場合は Pillow も必要です。
 
-`qrt_cli net-run`（`run_mnv2.py` が呼ぶもの）が開くのは `/dev/vcio`（ファームウェアの mailbox）と `/dev/vcsm-cma`（連続メモリ）だけです。
-開発に使ったボードでは、**通常のログインユーザで sudo なし**で動かしました。これらのノードが root だけに許されている環境では `cannot open /dev/vcio: Permission denied`
-（`/dev/vcsm-cma` でも同様）と出ます。そのときはノードの所有グループ（たいてい `video`）にユーザを加えるか、`sudo` で実行してください。
-`/dev/mem`（root のみ）を使うのは `qrt_cli run --pctr` という性能カウンタの任意の機能だけで、`run_mnv2.py` は使いません。
+推論プロセスは一度に一つ実行してください。
 
-## 手順
+## Pi の設定
 
-**PC** で（1 回だけ）:
+ランタイムはファームウェアのメールボックス（`/dev/vcio`）と VCSM-CMA（`/dev/vcsm-cma`）を使います。
+最近の Raspberry Pi OS では `/dev/vcio` が既定で `crw------- root root` になります。
+`video` グループにアクセス権を付与し、実行するユーザーをこのグループに追加します。
 
 ```sh
-pip install numpy torch torchvision git+https://github.com/nineties/py-videocore@43fbb6b6b447b91c200aaf84e6d0cd2a765964e4
-python3 tools/build_kernels.py --write   # -> pack/*.code.bin（kernels/ からアセンブルし、pack/pack.meta と照合）
-python3 tools/make_weights.py        # -> weights.bin (8.9 MB)・fc.npz (5.1 MB)・labels.txt
-python3 tools/make_reference.py      # -> ref_in.bin・ref_out.bin（固定入力に対する torch の答え）
+echo 'KERNEL=="vcio", GROUP="video", MODE="0660"' | \
+  sudo tee /etc/udev/rules.d/99-vcio.rules
+sudo usermod -aG video "$USER"
 ```
 
-生成したファイルごとリポジトリを Pi に写します。PC で作った `*.o` や `runtime/qrt_cli` は写さないでください:
+`/boot/firmware/config.txt`（Bookworm より前は `/boot/config.txt`）を開き、
+`dtoverlay=vc4-kms-v3d` と `dtoverlay=vc4-fkms-v3d` の行をコメントアウトして、
+以下の設定を追加します。編集後に Pi を再起動してください。
+
+```ini
+gpu_mem=128
+dtoverlay=cma,cma-128
+```
+
+## クイックスタート
+
+### 1. ホスト PC で MobileNetV2 を準備する
+
+QPU カーネルをアセンブルし、学習済みの重みを変換して、Pi での動作確認に使う参照データを生成します。
+重みは `tools/make_weights.py` の初回実行時に torchvision がダウンロードします。
 
 ```sh
-rsync -av --exclude '*.o' --exclude '*.so' --exclude runtime/qrt_cli ./ pi@raspberrypi.local:deep-videocore/
+git clone https://github.com/tamiiwaa/deep-videocore.git
+cd deep-videocore
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install numpy torch torchvision \
+  git+https://github.com/Idein/py-videocore@43fbb6b6b447b91c200aaf84e6d0cd2a765964e4
+python tools/build_kernels.py --write
+python tools/make_weights.py
+python tools/make_reference.py
 ```
 
-**Pi** で:
+### 2. Pi にファイルを転送する
+
+`user@raspberrypi.local` は手元の Pi の SSH 接続先に置き換えてください。
+
+```sh
+rsync -av --exclude='*.o' --exclude='*.so' --exclude='qrt_cli' \
+  runtime pack run_mnv2.py weights*.bin fc.npz labels.txt ref_*.bin \
+  user@raspberrypi.local:deep-videocore/
+```
+
+### 3. Pi でビルドして実行する
 
 ```sh
 cd deep-videocore
-make -C runtime qrt_cli                                  # runtime/qrt_cli を作る
-python3 run_mnv2.py --check ref_in.bin ref_out.bin       # QPU の結果を torch と照合する（PASS になるはず）
-python3 run_mnv2.py photo.jpg                            # 画像の上位 5 クラス
-python3 run_mnv2.py photo.jpg --repeat 20                # + QPU の部分 20 回の best・median の時間
-```
-
-`--check` は `max|q - y| / max|y| <= 1e-3`（`q` は QPU の出力 1280 個、`y` は torch の値）で合格にします。
-`make_weights.py` と `make_reference.py` には同じモデルを使ってください（どちらも既定は学習済みの重みで、どちらも `--random` で乱数のテスト用モデルになります）。
-
-`run_mnv2.py` の主なオプション: `--in FILE`（正規化済みの float32 3x224x224 CHW の生の入力）・`--per-step`（39 個のステップごとの時間）・
-`--dry`（ファイルと pack の検査だけ。QPU は開かない）・`--squash`（256 に縮めて中央を切り出す代わりに画像全体を 224x224 にする）・`--top N`。
-
-### PC でファイルを確かめる（Pi なしで）
-
-```sh
 make -C runtime qrt_cli
-python3 run_mnv2.py --in ref_in.bin --dry
-# QRT net dry ok steps=39 call=39 ... arena=12254912 weights=8891456
+python3 run_mnv2.py --check ref_in.bin ref_out.bin
+python3 run_mnv2.py /path/to/photo.jpg
 ```
 
-`pack/`・`net.meta`・`weights.bin`・入力を読んで検査します。QPU には触れません。
+`--check` は QPU の出力を PyTorch の参照出力と照合し、成功すると `PASS` を表示します。
+`/path/to/photo.jpg` を Pi 上の画像ファイルに置き換えると、予測の上位 5 クラスが表示されます。
 
-## しくみ
+`--repeat 20` で繰り返し実行時の時間を計測できます。オプション一覧は `--help` で確認できます。
 
-`pack/net.meta` が畳み込み部分全体を **39 ステップ**（1 ステップ = 12 QPU での 1 回の起動）・ステップ間のメモリ領域（blob）・重みの並び（`const` 行）として記述します。
-`weights.bin` はその重みの並びに、ネットワークの重みを入れたものです。`runtime/qrt_cli net-run` はカーネルと重みを GPU から見えるメモリに 1 回だけ置き、入力を写し、
-39 ステップを順に流し（各ステップの完了はカーネルが書くフラグで待ちます）、出力の 1280 個を写し出して時間を表示します。`run_mnv2.py` はその外側のラッパ（前処理・分類器・照合・時間の表示）です。
+## ベンチマーク
 
-`pack/net.meta` の層名（`convclip_N` = 畳み込み + ReLU6、`convdwclip_N` = 3x3 depthwise + ReLU6、`conv_N` = 活性化なしの 1x1 の projection）は、
-`tools/make_weights.py` の表 `LAYERS` で torchvision のモジュールに対応づけています。スクリプトは各モジュールの形・カーネル・ストライドを表と照合します。
-隣り合う層をまとめて 1 回の起動にしている箇所がある（例: expand の 1x1 + depthwise 3x3）ので、52 層が 39 ステップになります。
+64 ビット版 Raspberry Pi OS Trixie で測定した MobileNetV2（224 × 224）の推論時間の中央値です。
 
-## ディレクトリ
+| 実装 | Pi 3 Model B+ | Pi Zero 2 W |
+| --- | ---: | ---: |
+| **deep-videocore（VideoCore IV、FP32）** | **70.2 ms** | **71.2 ms** |
+| ncnn（CPU、4 スレッド） | 113.8 ms | 121.7 ms |
+| ncnn（CPU、1 スレッド） | 163.8 ms | 201.8 ms |
 
-```
-README.md, README.ja.md
-run_mnv2.py            Pi で実行: 画像 -> QPU -> 上位 5 クラス。--check・--repeat・--dry
-runtime/               C ランタイム（qrt_cli・libqrt.so）: カーネルの読み込み・GPU メモリ・mailbox・39 ステップの実行器
-  Makefile
-pack/                  コンパイル済みのカーネル
-  pack.meta            カーネルと call の記述
-  *.code.bin           QPU の機械語（機械語ごとに 1 ファイル。同じ機械語の 2 つのカーネルは 1 ファイルを共有する。tools/build_kernels.py --write で作る。コミットしない）
-  net.meta             39 ステップ・メモリ領域・重みの並び
-kernels/               カーネルのソース（Python。py-videocore のアセンブラ DSL）
-tools/
-  make_weights.py      PC: torchvision -> weights.bin・fc.npz・labels.txt（BatchNorm を畳み込み済み）
-  make_reference.py    PC: 固定入力と torch の答え -> ref_in.bin・ref_out.bin
-  build_kernels.py     PC: kernels/ をアセンブルして pack/*.code.bin を作り、pack/pack.meta と照合する
-```
+## リポジトリ構成
 
-生成物でコミットしないもの: `pack/*.code.bin`・`weights.bin`・`fc.npz`・`labels.txt`・`ref_in.bin`・`ref_out.bin`・`runtime/qrt_cli`・`runtime/libqrt.so`。
-
-## カーネルのソースと検証
-
-`pack/*.code.bin` は QPU の機械語です。コミットはしません。`kernels/` の Python のソースからアセンブルして作ります。ソースは [py-videocore](https://github.com/nineties/py-videocore) の
-`@qpu` 内部 DSL のアセンブラで書いてあります（このリポジトリはコミット `43fbb6b6b447b91c200aaf84e6d0cd2a765964e4` で作りました）。`tools/build_kernels.py` が全ソースを
-アセンブルし、語数と SHA-256 を `pack/pack.meta` に記録したものと比べて、カーネルごとに OK か NG を表示します。
-`--write` を付けると `pack/*.code.bin` を書き出します（照合が合ったカーネルだけを書くので、違う版の py-videocore で壊れた pack ができることはありません）。
-`pack/*.code.bin` がすでにあるときは、アセンブルした結果とも比べます。
-
-```sh
-pip install numpy git+https://github.com/nineties/py-videocore@43fbb6b6b447b91c200aaf84e6d0cd2a765964e4
-python3 tools/build_kernels.py --write    # pack/*.code.bin を作る。--write を外すと照合だけ
-# pip を使わず、チェックアウトから使うなら:
-#   git clone https://github.com/nineties/py-videocore && git -C py-videocore checkout 43fbb6b6b447b91c200aaf84e6d0cd2a765964e4
-#   PYTHONPATH=$PWD/py-videocore python3 tools/build_kernels.py --write
-```
-
-要るのは py-videocore のアセンブラだけです（Pi も GPU も要りません。その requirements の `rpi-vcsm`・`ioctl-opt` も要りません）。`build_kernels.py` は Python 3.9 以上が要ります。
-`runtime/` は py-videocore を使いません。オプション（`--root`・`--py-videocore`・`--write`）は `tools/build_kernels.py` の冒頭を見てください。
-
-## 計測の目安
-
-`qrt_cli net-run` で測った QPU の部分の時間です（入力を写す・39 ステップ・1280 個を写し出す。**画像の前処理・分類器・プロセスの起動時の 1 回きりの処理は含みません**）:
-
-| 日付 | 何 | 値 | 条件 |
-|---|---|---|---|
-| 2026-12-15 | QPU の部分（39 ステップのネットワーク全体） | **best 66.9 ms・median 67.6 ms**（3 回の計測: 67.6・66.9・68.1） | Pi 3 Model B+・12 QPU・CPU の governor は `performance`・温度 47〜52 ℃・実行中のスロットリングなし（起動後にいちど制限が掛かったことを示す履歴ビットだけが立っていた） |
-| 2026-12-13 | 目安: ncnn（CPU・float32・4 スレッド）、分類器を含むネットワーク全体 | min 119.8 ms（1 スレッドは min 201.6 ms） | 同じボード・同じ governor |
-
-* 時間は governor が `performance` で、ボードがスロットリングしていないときだけ意味があります（`vcgencmd get_throttled` で確認）。熱くなった Pi は自分で遅くなります。
-* `run_mnv2.py` は起動のたびに QPU を開き、カーネルと 8.9 MB の重みを置きます（`open ...` として ms で表示）。長く動かすプロセスの 1 枚あたりの時間は `--repeat` で見られます。
-* 数値の一致: 作者の乱数の重みのテスト用モデルで、ネットワーク全体の QPU の結果は ncnn の CPU の結果と相対誤差 1.2e-5 で一致しました（最大の絶対差 ÷ 出力の最大値。2026-12-15）。
-  ImageNet の精度評価はしていません。`run_mnv2.py --check` は固定の入力 1 つについて torch と比べるだけです。
-  学習済みの重みと `tools/make_reference.py` が作る `ref_in.bin`（乱数の画素）では、`--check` は `max|q-y|/max|y| = 1.1e-4`（上限 1e-3。2026-12-17）、
-  2 枚の写真（猫・コーヒー）の top-5 は torch と同じクラス・同じ順位・同じ確率（小数 2 桁）でした。
-
-## 制限
-
-* 入力は **224x224 RGB・batch 1** でカーネルに固定されています。ほかの大きさは使えません。
-* QPU で動くのは畳み込み部分だけです。分類器（と softmax）は CPU です（分類器を QPU に置く版は、作者の計測では CPU より遅くなりました）。
-* float32 のみで、量子化はありません。
-* QPU を使えるのは同時に 1 プロセスだけです（ランタイムはスレッドセーフでなく、GPU の mailbox を使います）。
-  終わらない起動があると、ランタイムは 900 ms で諦めて以後の call を拒否します。不正な QPU プログラム（例: デッドロックするもの）で Pi のファームウェアが止まり、再起動まで戻らなかったことがあるので、自作のカーネルを流すときは注意してください。
-* 動作確認は 1 種類のボードだけです（必要なものを参照）。
-
-## トラブルシューティング
-
-* `qrt_cli not found`: 実行するマシンで `make -C runtime qrt_cli` を実行してください。
-* `.code.bin not found: ...`: `pack/*.code.bin` はコミットしていません。PC で `python3 tools/build_kernels.py --write` を実行し
-  （「カーネルのソースと検証」を参照）、`pack/` を Pi に写してください。
-* 警告でコンパイルが止まる（フラグに `-Werror` が入っています）: `make -C runtime WERROR=`。
-* `cannot open /dev/vcio` / `cannot open /dev/vcsm-cma`: デバイスが無いか、権限がありません（「root は要りますか」を参照）。ノード自体が無ければ、そのカーネルは提供していません。
-* `weights FILE are N bytes, but net.meta says M bytes`: `weights.bin` がこの `pack/net.meta` で作ったものではありません。`tools/make_weights.py` をやり直してください。
-* `--check` が最初から失敗する: `weights.bin` と `ref_*.bin` が同じモデルから作られているか確かめてください（どちらも学習済み、またはどちらも `--random`）。
+- [runtime/](runtime) — メモリ確保と QPU の起動を担う C ランタイム。
+- [kernels/](kernels) — [py-videocore](https://github.com/Idein/py-videocore) の DSL で書いた QPU アセンブリ。
+- [pack/](pack) — カーネルのメタデータとモデルの実行定義。
+- [tools/](tools) — カーネルのアセンブル、重みの変換、参照データの生成。
 
 ## ライセンス
 
-MIT ライセンスです。[LICENSE](LICENSE) を参照してください。
+[MIT ライセンス](LICENSE)。py-videocore のクレジットは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。

@@ -1,9 +1,11 @@
 # Generated on a PC by tools/make_weights.py and tools/make_reference.py (copy them to the Pi, do not commit)
 /weights.bin
+/weights_exit_cpu.bin
 /fc.npz
 /labels.txt
 /ref_in.bin
 /ref_out.bin
+/ref_out_exit_cpu.bin
 
 # Assembled on a PC from kernels/ by tools/build_kernels.py --write (copy them to the Pi, do not commit)
 /pack/*.code.bin

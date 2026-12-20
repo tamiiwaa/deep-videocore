@@ -906,6 +906,18 @@ param wt ptr float32
 param out ptr float32
 param done ptr int32
 end
+kernel softmax16-2bc81308
+version softmax16
+source kernels/softmax16-2bc81308.py
+build -
+code 2bc81308f1fe8ddd.code.bin
+words 276
+sha256 2bc81308f1fe8ddd0c1510f7c2c100b7096743b92dfa59000306e76e5f91aa18
+param z ptr float32
+param p ptr float32
+param N int
+param done ptr int32
+end
 kernel tile16-12f0c4d9
 version tile16
 source kernels/tile16-12f0c4d9.py
@@ -3144,6 +3156,17 @@ arg Bias ptr float32 1008 in
 arg y ptr float32 1008 out
 arg K int 1280
 arg OC int 1000
+arg done ptr int32 192 done
+end
+call softmax_0
+kernel softmax16-2bc81308
+n_qpu 12
+timeout_ms 900
+done_param done
+drain yes
+arg z ptr float32 1008 in
+arg p ptr float32 1008 out
+arg N int 1000
 arg done ptr int32 192 done
 end
 call fz_7
